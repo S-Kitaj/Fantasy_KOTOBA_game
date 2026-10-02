@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3af9fc13d372245bd85c82216d12c42e, type: 3}
+  m_Name: vsMai
+  m_EditorClassIdentifier: Assembly-CSharp::WordPuzzleStageData
+  stageName: 1_Mei
+  backgroundSprite: {fileID: 6521401929498394734, guid: 1e5ec8332e9db4ce7ac4b3ad712ce722, type: 3}
+  targetName: "\u30E1\u30A4"
+  targetSprite: {fileID: -2211269538089987359, guid: b16d563ce5b284f158a3c676c672b4a2, type: 3}
+  puzzles:
+  - {fileID: 11400000, guid: add62a15ccbb147c982df0ce12c9990c, type: 2}

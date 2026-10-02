@@ -1,0 +1,384 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &727958882089903795
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3636122245234978945}
+  - component: {fileID: 1744130661144715923}
+  m_Layer: 5
+  m_Name: StageKaisi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3636122245234978945
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727958882089903795}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6721199896462979441}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1744130661144715923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727958882089903795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6741a2d7b583a486a935f355b929c889, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StageTitleIntro
+  titleGroup: {fileID: 0}
+  titleLabel: {fileID: 0}
+  stageTitle: TUTORIAL
+  fadeInSeconds: 0.5
+  holdSeconds: 1.2
+  fadeOutSeconds: 0.5
+--- !u!1 &1544068820807764546
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6721199896462979441}
+  - component: {fileID: 3798832349713015360}
+  m_Layer: 5
+  m_Name: Effects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6721199896462979441
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544068820807764546}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8102879474483677301}
+  - {fileID: 4920529848887573162}
+  - {fileID: 5943877793754317910}
+  - {fileID: 4459403698657189013}
+  - {fileID: 3636122245234978945}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3798832349713015360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544068820807764546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb4a470d595604246a398b016b634596, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleProgressCounter
+  puzzleManager: {fileID: 0}
+  progressText: {fileID: 0}
+  totalPuzzles: 7
+--- !u!1 &1928148676825801689
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5943877793754317910}
+  - component: {fileID: 2230620537771444256}
+  - component: {fileID: 3000104639536342582}
+  m_Layer: 5
+  m_Name: harappa
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5943877793754317910
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928148676825801689}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6721199896462979441}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2230620537771444256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928148676825801689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6ce7b82a347c485f8e7d2e742b6974b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeadowFinaleEffect
+  windowMask: {fileID: 0}
+  outdoorHuu: {fileID: 0}
+  puzzleManager: {fileID: 0}
+  tutorialStage: {fileID: 0}
+  windowPreviewSeconds: 2
+  taiyouImage: {fileID: 0}
+  windowPosition: {x: 360, y: 188}
+  windowSize: {x: 92, y: 57}
+  screenSize: {x: 480, y: 270}
+  huuStartPosition: {x: 200, y: 100}
+  huuEndPosition: {x: 220, y: 55}
+  huuStartSize: {x: 64, y: 64}
+  huuEndSize: {x: 53, y: 53}
+  expandSeconds: 1.5
+  holdSeconds: 0.5
+--- !u!114 &3000104639536342582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928148676825801689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43cd8394fb2e040098bece1e9172e48d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleRevealEffect
+  revealType: 3
+  durationSeconds: 0.65
+  darkOverlay: {fileID: 0}
+  windowMask: {fileID: 0}
+  meadowFinale: {fileID: 2230620537771444256}
+--- !u!1 &8669692145430947824
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4459403698657189013}
+  - component: {fileID: 527208026809445269}
+  m_Layer: 5
+  m_Name: sceneChanger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4459403698657189013
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8669692145430947824}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6721199896462979441}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &527208026809445269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8669692145430947824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f99e01fccac00405a879343c44a14388, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialCompleteUI
+  puzzleManager: {fileID: 0}
+  tutorialStage: {fileID: 11400000, guid: 89f51f7eed2724d29990c49e326a3cc0, type: 2}
+  completePanel: {fileID: 0}
+  panelCanvasGroup: {fileID: 0}
+  dimOverlay: {fileID: 0}
+  clearContent: {fileID: 0}
+  mapSceneName: Map
+  fadeSeconds: 0.45
+  dropSeconds: 0.7
+  dropDistance: 220
+  dimColor: {r: 0.02, g: 0.03, b: 0.08, a: 0.3}
+  clearAudioSource: {fileID: 0}
+  clearSound: {fileID: 8300000, guid: a543ff3c9e2d141e7a4c4d4f3de8b5ce, type: 3}
+--- !u!1 &8697977800328853306
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4920529848887573162}
+  - component: {fileID: 4692593249021661339}
+  m_Layer: 5
+  m_Name: hint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4920529848887573162
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8697977800328853306}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6721199896462979441}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4692593249021661339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8697977800328853306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a44b86a1ac4ad4fa1bb30709acb5e4eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleIllustrationHint
+  manager: {fileID: 0}
+  bulbButton: {fileID: 0}
+  bulbImage: {fileID: 0}
+  intactBulb: {fileID: 5585235101267928744, guid: f06308ebe77ef45e38771752ae44495a, type: 3}
+  brokenBulb: {fileID: -1025890269695204679, guid: fc90a6c8152164a79a4e417c3e36bcc6, type: 3}
+  hintGroup: {fileID: 0}
+  hintImage: {fileID: 0}
+  audioSource: {fileID: 0}
+  breakSound: {fileID: 8300000, guid: f8b1b7f5f858045f9a36e7aa8d8a30e6, type: 3}
+  hints:
+  - stage: {fileID: 11400000, guid: 18d10d86d6f174495a0914c197e4bb4d, type: 2}
+    puzzle: {fileID: 11400000, guid: 3d3cb4d37767e485ea392d8d7e4e1511, type: 2}
+    illustration: {fileID: -3324853168697899242, guid: e7ba83e5554ac42ec8706e5d909152dd, type: 3}
+  - stage: {fileID: 11400000, guid: b1a30ff33ac794c30b9896254f0e18bf, type: 2}
+    puzzle: {fileID: 11400000, guid: c6fc4c9da69e14bc2a91c29fb6abb1d6, type: 2}
+    illustration: {fileID: -2260660010585052053, guid: 1ecc56d597fc3489aa91ae23f4954a91, type: 3}
+  - stage: {fileID: 11400000, guid: b1a30ff33ac794c30b9896254f0e18bf, type: 2}
+    puzzle: {fileID: 11400000, guid: 0896a8a9a2d7a4f1baa3806c25b8e71b, type: 2}
+    illustration: {fileID: -3466029507227457056, guid: 0c08fe8d4003c43e585d89bcbe2b47bb, type: 3}
+  - stage: {fileID: 11400000, guid: 89f51f7eed2724d29990c49e326a3cc0, type: 2}
+    puzzle: {fileID: 11400000, guid: db2a32c329f2140629735cb97d99c36c, type: 2}
+    illustration: {fileID: 7410371744058729141, guid: 240b4c1c22c444d1eacaf9816b6fc7d4, type: 3}
+  - stage: {fileID: 11400000, guid: 89f51f7eed2724d29990c49e326a3cc0, type: 2}
+    puzzle: {fileID: 11400000, guid: 0529edc2594494000a620535f670d27c, type: 2}
+    illustration: {fileID: 8740491524576469797, guid: 50c99a794f0b34cb6b6bd4a147c440a6, type: 3}
+  - stage: {fileID: 11400000, guid: 89f51f7eed2724d29990c49e326a3cc0, type: 2}
+    puzzle: {fileID: 11400000, guid: 044f0b7ce8f3948e98f2e240e4d73df2, type: 2}
+    illustration: {fileID: -756073468608263823, guid: 3809b7ff9200a45ff8b427e78588590e, type: 3}
+  revealSeconds: 0.25
+--- !u!1 &9049954110646153850
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8102879474483677301}
+  - component: {fileID: 4366415264812634055}
+  m_Layer: 5
+  m_Name: Light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8102879474483677301
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9049954110646153850}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6721199896462979441}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4366415264812634055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9049954110646153850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43cd8394fb2e040098bece1e9172e48d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleRevealEffect
+  revealType: 1
+  durationSeconds: 0.65
+  darkOverlay: {fileID: 0}
+  windowMask: {fileID: 0}
+  meadowFinale: {fileID: 0}
