@@ -17,7 +17,8 @@ public class MapMover : MonoBehaviour
 
         foreach (MapNode node in GetComponentsInChildren<MapNode>(true))
         {
-            if (node.nodeId == MapStageState.LastNodeId)
+            // セーブデータに残っている場所から再開する。
+            if (node.nodeId == GameProgress.LastNodeId)
             {
                 current = node;
                 break;
@@ -50,7 +51,8 @@ public class MapMover : MonoBehaviour
         else if (key.rightArrowKey.wasPressedThisFrame || key.dKey.wasPressedThisFrame)
             next = current.right;
 
-        if (next != null)
+        // 未解放のノードへは進まない。
+        if (next != null && next.IsUnlocked)
             StartCoroutine(Move(next, false));
     }
 
@@ -67,7 +69,8 @@ public class MapMover : MonoBehaviour
         bool adjacent = target == current.up || target == current.down
                      || target == current.left || target == current.right;
 
-        if (adjacent)
+        // 未解放のノードへは進まない。
+        if (adjacent && target.IsUnlocked)
             StartCoroutine(Move(target, true));
     }
 
