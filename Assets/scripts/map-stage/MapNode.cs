@@ -12,6 +12,33 @@ public class MapNode : MonoBehaviour, IPointerClickHandler
     public int nodeId;                 // 家は0、ステージ1は1…のように設定
     public string stageSceneName;     // Inspectorで開きたいシーン名を設定
 
+    [Tooltip("ここに登録したノードを全てクリアすると解放されます。空なら最初から解放されています。")]
+    public MapNode[] requiredNodes;
+
+    // このノードをクリア済みかどうか。セーブデータを見る。
+    public bool IsCleared
+    {
+        get { return GameProgress.IsCleared(nodeId); }
+    }
+
+    // 解放済みかどうか。Required Nodes が全てクリア済みなら解放される。
+    public bool IsUnlocked
+    {
+        get
+        {
+            if (requiredNodes == null)
+                return true;
+
+            foreach (MapNode node in requiredNodes)
+            {
+                if (node != null && !GameProgress.IsCleared(node.nodeId))
+                    return false;
+            }
+
+            return true;
+        }
+    }
+
     public void OnPointerClick(PointerEventData eventData)
     {
         GetComponentInParent<MapMover>()?.ClickNode(this);
@@ -21,8 +48,12 @@ public class MapNode : MonoBehaviour, IPointerClickHandler
     {
         if (string.IsNullOrWhiteSpace(stageSceneName)) return;
 
+        // 未解放のノードは開かない。
+        if (!IsUnlocked) return;
+
         MapStageState.LastNodeId = nodeId;
         MapStageState.SelectedStageId = nodeId;
+        GameProgress.LastNodeId = nodeId;
         SceneManager.LoadScene(stageSceneName);
     }
 }
