@@ -3,11 +3,15 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+// 各ステージで共用するクリア画面。既存の参照を維持するためクラス名はそのまま。
 // 常に有効なオブジェクトに付ける。表示するPanel自体には付けない。
 public class TutorialCompleteUI : MonoBehaviour
 {
+    [Header("Legacy Stage Filter (optional)")]
+    [Tooltip("従来のパズル用。Tutorial Stage と両方設定した時だけ、表示するステージを限定します。")]
     [SerializeField] private WordPuzzleManager puzzleManager;
     [SerializeField] private WordPuzzleStageData tutorialStage;
+    [Header("Clear Panel")]
     [SerializeField] private GameObject completePanel;
     [SerializeField] private CanvasGroup panelCanvasGroup;
     [Tooltip("Complete Panel の子に置く、画面全体を覆う Image です。クリア表示より前に描画します。")]
@@ -35,13 +39,25 @@ public class TutorialCompleteUI : MonoBehaviour
         if (completePanel != null) completePanel.SetActive(false);
     }
 
-    // WordPuzzleManager の On Sequence Completed に登録する。
+    // ステージ全問クリアのイベントに登録する。Manager 未設定でも表示できる。
     public void Show()
     {
-        if (puzzleManager == null || tutorialStage == null ||
+        if (puzzleManager != null && tutorialStage != null &&
             puzzleManager.ActiveStage != tutorialStage)
             return;
 
+        ShowClearPanel();
+    }
+
+    // SeekWordsStageSequence の On Stage Completed に登録する。
+    // 操作練習後ではなく、Puzzles の全盤面を解き終えた時に呼ばれる。
+    public void ShowSeekWords()
+    {
+        ShowClearPanel();
+    }
+
+    private void ShowClearPanel()
+    {
         if (completePanel == null || panelCanvasGroup == null ||
             dimOverlay == null || clearContent == null)
         {
