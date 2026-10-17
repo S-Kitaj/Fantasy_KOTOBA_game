@@ -1,16 +1,16 @@
 using UnityEngine;
 
-// ステージのシーンに置き、WordPuzzleManager の On Sequence Completed に Record を登録する。
+// ステージのシーンに置き、パズル全体の完了イベントから呼ぶ。
 // 常に有効なオブジェクトに付ける。表示するPanel自体には付けない。
 public class StageClearRecorder : MonoBehaviour
 {
     [SerializeField] private WordPuzzleManager puzzleManager;
-    [Tooltip("このステージの最後の Stage Data です。これを解き終えた時だけ記録します。")]
+    [Tooltip("WordPuzzleManager を使うステージでは、最後の Stage Data を設定してください。")]
     [SerializeField] private WordPuzzleStageData finalStage;
     [Tooltip("マップ上のノード番号です。MapNode の Node Id と同じ数字にします。")]
     [SerializeField, Min(0)] private int nodeId;
 
-    // WordPuzzleManager の On Sequence Completed に登録する。
+    // WordPuzzleManager の On Sequence Completed から呼ぶ。
     public void Record()
     {
         if (puzzleManager == null || finalStage == null)
@@ -22,6 +22,13 @@ public class StageClearRecorder : MonoBehaviour
         if (puzzleManager.ActiveStage != finalStage)
             return;
 
+        GameProgress.MarkCleared(nodeId);
+    }
+
+    // SeekWordsStageSequence の On Stage Completed から呼ぶ。
+    // 最後の盤面を終えた時にのみ発火するイベントなので、この場でクリアを記録する。
+    public void RecordSeekWords()
+    {
         GameProgress.MarkCleared(nodeId);
     }
 }

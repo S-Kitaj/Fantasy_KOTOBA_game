@@ -18,6 +18,7 @@ namespace WordCreation.SeekWords
         }
 
         readonly string[] letters;
+        readonly bool[] empty;
         readonly string[] answers;
         readonly bool[] used;
         readonly bool[] found;
@@ -52,19 +53,28 @@ namespace WordCreation.SeekWords
             Columns = Elements(rowTexts[0]).Length;
             if (Columns == 0) throw new ArgumentException("盤面の行が空です。");
             var cells = new List<string>();
+            var emptyCells = new List<bool>();
+            int playableCount = 0;
             foreach (string row in rowTexts)
             {
                 string[] elements = Elements(row);
                 if (elements.Length != Columns)
-                    throw new ArgumentException("すべての行の文字数を同じにしてください。");
+                    throw new ArgumentException("すべての行のマス数を同じにしてください。隙間は半角の . で埋めてください。");
                 foreach (string letter in elements)
+                {
                     if (string.IsNullOrWhiteSpace(letter))
-                        throw new ArgumentException("盤面の途中に空白を入れないでください。");
-                cells.AddRange(elements);
+                        throw new ArgumentException("盤面の隙間には空白ではなく半角の . を入れてください。");
+                    bool isEmpty = letter == ".";
+                    emptyCells.Add(isEmpty);
+                    cells.Add(isEmpty ? "" : letter);
+                    if (!isEmpty) playableCount++;
+                }
             }
+            if (playableCount == 0) throw new ArgumentException("盤面に文字のあるマスを1つ以上設定してください。");
             if (answerTexts == null || answerTexts.Length == 0)
                 throw new ArgumentException("Wordsに正解の単語を1つ以上設定してください。");
             letters = cells.ToArray();
+            empty = emptyCells.ToArray();
             answers = new string[answerTexts.Length];
             var unique = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < answers.Length; i++)
@@ -72,7 +82,7 @@ namespace WordCreation.SeekWords
                 answers[i] = Normalize(answerTexts[i]);
                 if (string.IsNullOrWhiteSpace(answers[i]) || !unique.Add(answers[i]))
                     throw new ArgumentException("正解の単語に空欄や重複があります。");
-                if (Elements(answers[i]).Length > letters.Length)
+                if (Elements(answers[i]).Length > playableCount)
                     throw new ArgumentException("盤面より長い正解の単語があります。");
             }
             used = new bool[letters.Length];
@@ -89,6 +99,7 @@ namespace WordCreation.SeekWords
         }
 
         bool IsValid(int index) => index >= 0 && index < CellCount;
+        public bool IsPlayable(int index) => IsValid(index) && !empty[index];
         public string LetterAt(int index) => letters[index];
         public bool IsUsed(int index) => IsValid(index) && used[index];
         public bool IsFound(int answerIndex) => found[answerIndex];
@@ -96,42 +107,50 @@ namespace WordCreation.SeekWords
 
         public bool AreAdjacent(int a, int b)
         {
-            if (!IsValid(a) || !IsValid(b)) return false;
-            int rowDistance = Math.Abs(a / Columns - b / Columns);
-            int columnDistance = Math.Abs(a % Columns - b % Columns);
-            return rowDistance + columnDistance == 1; // 上下左右のみ。斜めは2になる。
+            if (!IsPlayable(a) || !IsPlayable(b) || a == b) return false;
+            int step = Direction(a, b);
+            if (step == 0) return false;
+            // 間がすべて空き位置なら、離れていても次のマスとして扱う。
+            for (int next = a + step; next != b; next += step)
+                if (IsPlayable(next)) return false;
+            return true;
+        }
+
+        int Direction(int a, int b)
+        {
+            if (a / Columns == b / Columns) return b > a ? 1 : -1;
+            if (a % Columns == b % Columns) return b > a ? Columns : -Columns;
+            return 0; // 斜め移動と行の端をまたぐ移動は不可。
         }
 
         public bool Begin(int index)
         {
             selection.Clear(); route.Clear();
-            if (!IsValid(index) || used[index]) return false;
+            if (!IsPlayable(index) || used[index]) return false;
             selection.Add(index); route.Add(index);
             return true;
         }
 
         public bool Extend(int index)
         {
-            if (!IsValid(index) || route.Count == 0) return false;
+            if (!IsPlayable(index) || route.Count == 0) return false;
             int last = route[route.Count - 1];
             if (index == last) return false;
             if (AreAdjacent(last, index)) return MoveOneStep(index);
 
-            // 素早くドラッグしても、一直線の確定済みマスだけは飛び越せる。
-            // 未使用マスを飛ばす、斜めに飛ぶ、盤面の端をまたぐことはできない。
-            int step;
-            if (last / Columns == index / Columns) step = index > last ? 1 : -1;
-            else if (last % Columns == index % Columns) step = index > last ? Columns : -Columns;
-            else return false;
+            // 空き位置と確定済みマスを通過できる。未使用の文字マスは飛ばせない。
+            int step = Direction(last, index);
+            if (step == 0) return false;
             for (int next = last + step; next != index; next += step)
-                if (!used[next]) return false;
+                if (IsPlayable(next) && !used[next]) return false;
 
             // 不正な再訪だった場合は、途中までの移動も元へ戻す。
             int[] oldRoute = route.ToArray();
             int[] oldSelection = selection.ToArray();
             for (int next = last + step; ; next += step)
             {
-                if (!MoveOneStep(next))
+                // 空き位置は経路にも文字列にも含めない。線は両側のマスを直接結ぶ。
+                if (IsPlayable(next) && !MoveOneStep(next))
                 {
                     route.Clear(); route.AddRange(oldRoute);
                     selection.Clear(); selection.AddRange(oldSelection);
@@ -144,6 +163,7 @@ namespace WordCreation.SeekWords
 
         bool MoveOneStep(int index)
         {
+            if (!IsPlayable(index)) return false;
             int last = route[route.Count - 1];
             if (!AreAdjacent(last, index)) return false;
             // 通過した暗いマスを含めて経路を戻す。文字は未使用マスの分だけ戻す。
@@ -153,6 +173,9 @@ namespace WordCreation.SeekWords
                 if (!used[last]) selection.RemoveAt(selection.Count - 1);
                 return true;
             }
+            // 回答済みの暗いマスは直進のみ。曲がる起点にはできない。
+            if (used[last] && route.Count >= 2 &&
+                Direction(route[route.Count - 2], last) != Direction(last, index)) return false;
             if (!used[index] && selection.Contains(index)) return false;
             route.Add(index);
             if (!used[index]) selection.Add(index);
