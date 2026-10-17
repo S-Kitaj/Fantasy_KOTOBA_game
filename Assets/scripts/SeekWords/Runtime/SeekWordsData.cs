@@ -14,7 +14,7 @@ namespace WordCreation.SeekWords
     [CreateAssetMenu(fileName = "SeekWordsData", menuName = "Word Puzzle/Seek Words Data")]
     public sealed class SeekWordsData : ScriptableObject
     {
-        [Tooltip("1要素が1行。上から順に入力し、各行の文字数をそろえます。")]
+        [Tooltip("1要素が1行。各行は同じマス数にし、マスを置かない位置は半角の . を入力します。連続した . の数だけ隙間を作れます。")]
         public string[] rows = { "うしすな", "さおまは", "かなほし", "あわなみ" };
         public SeekWordsWord[] words =
         {

@@ -3057,6 +3057,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7d9bf7db6c82e4738bf6fb0c7668f34d, type: 3}
+--- !u!82 &1012957899724446821 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 1125177570423393448, guid: 7d9bf7db6c82e4738bf6fb0c7668f34d, type: 3}
+  m_PrefabInstance: {fileID: 1012957899724446820}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3135208580208919137
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3451,6 +3456,8 @@ MonoBehaviour:
   puzzleAudioSource: {fileID: 1324787272}
   puzzleCharacterSound: {fileID: 8300000, guid: 6e8772b49f34d402a90016ed445d8a2f, type: 3}
   effectAudioSource: {fileID: 1465845782}
+  tileClickAudioSource: {fileID: 1012957899724446821}
+  tileClickSound: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
   correctAnswerSound: {fileID: 8300000, guid: a543ff3c9e2d141e7a4c4d4f3de8b5ce, type: 3}
   puzzleStartSound: {fileID: 0}
   resultPanel: {fileID: 0}

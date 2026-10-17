@@ -86,6 +86,10 @@ public class WordPuzzleManager : MonoBehaviour
     [Header("Puzzle Sounds")]
     [Tooltip("正解音とパズル開始音を再生するAudio Sourceです。BGMとは別のものを設定してください。")]
     [SerializeField] private AudioSource effectAudioSource;
+    [Tooltip("文字パネルのクリック音に使うAudio Sourceです。未設定ならEffect Audio Sourceを使います。")]
+    [SerializeField] private AudioSource tileClickAudioSource;
+    [Tooltip("文字パネルをクリックしたときに鳴らす音です。選択解除や2枚目の選択でも鳴ります。")]
+    [SerializeField] private AudioClip tileClickSound;
     [Tooltip("パズルに正解した瞬間に鳴らす音です。")]
     [SerializeField] private AudioClip correctAnswerSound;
     [Tooltip("Puzzle Image Changes でチェックした問題の開始時に鳴らす音です。")]
@@ -331,6 +335,8 @@ public class WordPuzzleManager : MonoBehaviour
         if (clickedIndex < 0)
             return;
 
+        PlayEffect(tileClickSound, tileClickAudioSource);
+
         if (firstSelectedIndex < 0)
         {
             firstSelectedIndex = clickedIndex;
@@ -413,10 +419,11 @@ public class WordPuzzleManager : MonoBehaviour
         NextPuzzle();
     }
 
-    private void PlayEffect(AudioClip clip)
+    private void PlayEffect(AudioClip clip, AudioSource audioSource = null)
     {
-        if (effectAudioSource != null && effectAudioSource.isActiveAndEnabled && clip != null)
-            effectAudioSource.PlayOneShot(clip);
+        AudioSource source = audioSource != null ? audioSource : effectAudioSource;
+        if (source != null && source.isActiveAndEnabled && clip != null)
+            source.PlayOneShot(clip);
     }
 
     public void ResetPuzzle()

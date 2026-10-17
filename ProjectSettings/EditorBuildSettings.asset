@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/stage1_nature.unity
     guid: 01921b17d7ba0485196eb0bdee495421
+  - enabled: 1
+    path: Assets/Scenes/stage2_sea.unity
+    guid: 0364b55f694e84f5f9b3a59c2845dc37
+  - enabled: 1
+    path: Assets/Scenes/stage3_town.unity
+    guid: 46b2fbf6a584f4435b2c733144435bbb
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

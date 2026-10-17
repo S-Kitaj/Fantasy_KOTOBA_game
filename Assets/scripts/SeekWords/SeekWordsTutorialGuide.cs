@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,16 +10,27 @@ namespace WordCreation.SeekWords
     public sealed class SeekWordsTutorialStep
     {
         public string answer;
-        [Tooltip("左上が0。行ごとに左から右へ番号を付け、暗いマスも含めた経路を登録します。")]
+        [Tooltip("左上が0。行ごとに左から右へ番号を付けます。通過する暗いマスは含め、空き位置 . は含めません。")]
         public int[] cellPath = new int[0];
+        [TextArea(2, 4)] public string tutorialText;
     }
 
     [DisallowMultipleComponent]
     public sealed class SeekWordsTutorialGuide : MonoBehaviour
     {
         public SeekWordsManager manager;
+        [Tooltip("未指定ならManagerと同じオブジェクトから自動取得します。別のオブジェクトにある場合は指定してください。")]
+        public SeekWordsStageSequence stageSequence;
         public SeekWordsData tutorialPuzzle;
         public SeekWordsTutorialStep[] steps = new SeekWordsTutorialStep[0];
+
+        [Header("Tutorial Text")]
+        [Tooltip("チュートリアル中の文章を表示する専用のTextMeshPro UI。フォントはこのText自身で設定します。")]
+        public TMP_Text instructionText;
+        [Tooltip("文字の背景Imageを持つオブジェクトを指定します。文章が空のときは子のTextごと非表示にします。")]
+        public GameObject instructionPanel;
+        [TextArea(2, 4)] public string hintInstructionText;
+        [TextArea(2, 4)] public string completionText;
 
         [Header("Arrow Appearance")]
         public Color arrowColor = new Color(0.95f, 0.85f, 0.50f, 1);
@@ -51,8 +63,10 @@ namespace WordCreation.SeekWords
 
         void Awake()
         {
+            ShowInstruction(null);
             if (manager == null) manager = GetComponent<SeekWordsManager>();
             if (manager == null) return;
+            if (stageSequence == null) stageSequence = manager.GetComponent<SeekWordsStageSequence>();
             var go = new GameObject("TutorialArrow", typeof(RectTransform), typeof(CanvasRenderer),
                 typeof(LayoutElement), typeof(SeekWordsTutorialArrow));
             var rect = (RectTransform)go.transform;
@@ -89,6 +103,7 @@ namespace WordCreation.SeekWords
             if (advanceRoutine != null) StopCoroutine(advanceRoutine);
             advanceRoutine = null; active = false;
             if (arrow != null) arrow.gameObject.SetActive(false);
+            ShowInstruction(null);
         }
 
         void OnDestroy() { if (arrow != null) Destroy(arrow.gameObject); }
@@ -100,6 +115,7 @@ namespace WordCreation.SeekWords
             manager.ClearTutorialGuidance();
             active = tutorialPuzzle != null && puzzle == tutorialPuzzle;
             hintSeen = false; waitingForHint = false; currentStep = -1; clock = 0;
+            ShowInstruction(null);
             if (!active) { arrow.gameObject.SetActive(false); return; }
             arrow.gameObject.SetActive(true);
             arrow.transform.SetAsLastSibling();
@@ -140,16 +156,25 @@ namespace WordCreation.SeekWords
                 {
                     targets[j] = manager.CellRect(step.cellPath[j]);
                     if (targets[j] == null || (j > 0 && !manager.State.AreAdjacent(step.cellPath[j - 1], step.cellPath[j])))
-                    { Fail("Cell Pathは盤面内の上下左右に隣接する経路にしてください。"); return; }
+                    { Fail("Cell Pathは上下左右の経路にしてください。空き位置 . は飛び越せます。"); return; }
                 }
                 currentStep = i; waitingForHint = false; clock = 0;
+                arrow.gameObject.SetActive(true);
                 arrow.ShowRoute(targets, cellOffset);
                 manager.SetTutorialGuidance(step.cellPath, step.answer);
+                ShowInstruction(step.tutorialText);
                 return;
             }
 
             if (!manager.State.IsComplete)
-            { Fail("問題DataのすべてのWordsに対応するStepsを登録してください。"); return; }
+            {
+                // 案内した単語を終えたら、残りはプレイヤーが自由に探せるようにする。
+                currentStep = -1; waitingForHint = false;
+                arrow.gameObject.SetActive(false);
+                manager.ClearTutorialGuidance();
+                ShowInstruction(null);
+                return;
+            }
             currentStep = -1;
             manager.SetTutorialGuidance(null, null);
             if (requireHintBeforeFinish && !hintSeen)
@@ -158,10 +183,12 @@ namespace WordCreation.SeekWords
                 { Fail("ヒント練習にはHint Button・Hint View・問題DataのHint Illustrationsが必要です。"); return; }
                 waitingForHint = true; clock = 0;
                 arrow.PointAt((RectTransform)manager.hintButton.transform, hintArrowOffset);
+                ShowInstruction(hintInstructionText);
                 return;
             }
             waitingForHint = false;
             arrow.gameObject.SetActive(false);
+            ShowInstruction(completionText);
             advanceRoutine = StartCoroutine(AdvanceAfterDelay());
         }
 
@@ -171,8 +198,10 @@ namespace WordCreation.SeekWords
             yield return new WaitForSecondsRealtime(Mathf.Max(0, nextPuzzleDelay));
             advanceRoutine = null;
             if (!active || manager.ActivePuzzle != tutorialPuzzle || !manager.State.IsComplete) yield break;
+            manager.ClearTutorialGuidance();
             manager.SetInputEnabled(true);
-            manager.ConfirmBoard();
+            if (stageSequence == null || !stageSequence.ShouldWaitForButton(tutorialPuzzle))
+                manager.ConfirmBoard();
         }
 
         void Update()
@@ -193,6 +222,18 @@ namespace WordCreation.SeekWords
             Debug.LogWarning("SeekWords Tutorial: " + message, this);
             arrow.gameObject.SetActive(false);
             manager.SetTutorialGuidance(null, null);
+            ShowInstruction(null);
+        }
+
+        void ShowInstruction(string message)
+        {
+            bool visible = instructionText != null && !string.IsNullOrWhiteSpace(message);
+            if (instructionText != null)
+            {
+                instructionText.text = message ?? "";
+                instructionText.enabled = visible;
+            }
+            if (instructionPanel != null) instructionPanel.SetActive(visible);
         }
     }
 }
