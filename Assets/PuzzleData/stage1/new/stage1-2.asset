@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cad47af17ec74f73897a497fa6aaf92, type: 3}
+  m_Name: stage1-2
+  m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SeekWords.SeekWordsData
+  rows:
+  - "\u305D\u304F\u3057\u3060\u3088"
+  - "\u305C\u3084\u3093\u3082\u304B"
+  - ".\u3061\u308A\u306E."
+  - ".\u3087\u3093\u3046."
+  words:
+  - answer: "\u3057\u3093\u308A\u3093"
+    clue: 
+  - answer: "\u304F\u3060\u3082\u306E"
+    clue: 
+  - answer: "\u3084\u3061\u3087\u3046"
+    clue: 
+  - answer: "\u305D\u3088\u304B\u305C"
+    clue: 
+  hintIllustrations:
+  - {fileID: 21300000, guid: c3e73e9f43c654d5faa210b587eefb69, type: 3}
+  - {fileID: 21300000, guid: 328ddbf4ada0046da88844800d414a96, type: 3}
+  - {fileID: 8632711982575369631, guid: 5f16f064403804ae592bd45c83e35029, type: 3}
+  - {fileID: 21300000, guid: 9a4cfc5b9ca594739b62561d1f071e1e, type: 3}

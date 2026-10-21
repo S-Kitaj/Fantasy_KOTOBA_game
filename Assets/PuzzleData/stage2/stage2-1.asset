@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: stage2-1
   m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SeekWords.SeekWordsData
   rows:
-  - "\u3042\u307E\u306E\u3055\u304B\u304B"
-  - "\u3059\u306A\u304C\u308F\u306A\u3044"
-  - "\u3055\u306F\u304B\u3044\u307F\u305D"
-  - "\u3056\u307E\u3089\u304C\u306A\u3046"
+  - "\u3042\u307E\u306E\u3055\u304B."
+  - "\u3059\u306A\u304C\u308F\u306A."
+  - "\u306A\u306F\u307C\u304B\u3057."
+  - "\u304C\u307E\u308C\u3044\u304C\u3089"
   words:
   - answer: "\u3059\u306A\u306F\u307E"
     clue: 
@@ -26,14 +26,11 @@ MonoBehaviour:
     clue: 
   - answer: "\u304B\u3044\u304C\u3089"
     clue: 
-  - answer: "\u304B\u3044\u305D\u3046"
-    clue: 
-  - answer: "\u3055\u3056\u306A\u307F"
+  - answer: "\u306A\u304C\u308C\u307C\u3057"
     clue: 
   hintIllustrations:
-  - {fileID: 21300000, guid: e4c24fb2ed5e94ab78d2ffcf0c632c13, type: 3}
   - {fileID: 21300000, guid: d1e4dd8beba72475d8212f02dc3402f0, type: 3}
   - {fileID: 21300000, guid: 10180c19cda1349b9b8ea44f5baca29f, type: 3}
   - {fileID: 21300000, guid: 6fdddf3c6f4f549278aa19380211661d, type: 3}
-  - {fileID: -2533401701699227319, guid: c32568ac585c94c02b7fa240c699605a, type: 3}
-  - {fileID: 1332793864771013327, guid: 70fff4509a44a4b36b187799a363fd44, type: 3}
+  - {fileID: 21300000, guid: e4c24fb2ed5e94ab78d2ffcf0c632c13, type: 3}
+  - {fileID: 21300000, guid: cdfce3871e4d74c068b8bb011b4d5f22, type: 3}

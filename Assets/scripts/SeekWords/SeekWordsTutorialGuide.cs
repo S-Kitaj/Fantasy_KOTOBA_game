@@ -15,14 +15,29 @@ namespace WordCreation.SeekWords
         [TextArea(2, 4)] public string tutorialText;
     }
 
+    [Serializable]
+    public sealed class SeekWordsAdditionalTutorial
+    {
+        [Tooltip("この案内を適用するシークワーズData。Stage SequenceのPuzzlesに登録したものと同じものを指定します。")]
+        public SeekWordsData puzzle;
+        public SeekWordsTutorialStep[] steps = new SeekWordsTutorialStep[0];
+        [Tooltip("この盤面でもヒントを1回使ってから進む場合だけ有効にします。")]
+        public bool requireHintBeforeFinish;
+        [TextArea(2, 4)] public string hintInstructionText;
+        [TextArea(2, 4)] public string completionText;
+    }
+
     [DisallowMultipleComponent]
     public sealed class SeekWordsTutorialGuide : MonoBehaviour
     {
         public SeekWordsManager manager;
         [Tooltip("未指定ならManagerと同じオブジェクトから自動取得します。別のオブジェクトにある場合は指定してください。")]
         public SeekWordsStageSequence stageSequence;
+        [Tooltip("従来の1問目の設定。既存のStepsなどをそのまま使用できます。")]
         public SeekWordsData tutorialPuzzle;
         public SeekWordsTutorialStep[] steps = new SeekWordsTutorialStep[0];
+        [Tooltip("2問目以降のチュートリアル。各Dataに専用のStepsと終了時の文章を設定します。")]
+        public SeekWordsAdditionalTutorial[] additionalTutorials = new SeekWordsAdditionalTutorial[0];
 
         [Header("Tutorial Text")]
         [Tooltip("チュートリアル中の文章を表示する専用のTextMeshPro UI。フォントはこのText自身で設定します。")]
@@ -60,6 +75,21 @@ namespace WordCreation.SeekWords
         bool hintSeen;
         bool waitingForHint;
         Coroutine advanceRoutine;
+        SeekWordsData activePuzzle;
+        SeekWordsTutorialStep[] activeSteps;
+        bool activeRequireHint;
+        string activeHintInstructionText;
+        string activeCompletionText;
+
+        public bool HasTutorialFor(SeekWordsData puzzle)
+        {
+            if (puzzle == null) return false;
+            if (puzzle == tutorialPuzzle) return true;
+            if (additionalTutorials == null) return false;
+            foreach (SeekWordsAdditionalTutorial tutorial in additionalTutorials)
+                if (tutorial != null && tutorial.puzzle == puzzle) return true;
+            return false;
+        }
 
         void Awake()
         {
@@ -113,7 +143,30 @@ namespace WordCreation.SeekWords
             if (advanceRoutine != null) StopCoroutine(advanceRoutine);
             advanceRoutine = null;
             manager.ClearTutorialGuidance();
-            active = tutorialPuzzle != null && puzzle == tutorialPuzzle;
+            activePuzzle = null;
+            activeSteps = null;
+            if (puzzle != null && puzzle == tutorialPuzzle)
+            {
+                activePuzzle = puzzle;
+                activeSteps = steps;
+                activeRequireHint = requireHintBeforeFinish;
+                activeHintInstructionText = hintInstructionText;
+                activeCompletionText = completionText;
+            }
+            else if (puzzle != null && additionalTutorials != null)
+            {
+                foreach (SeekWordsAdditionalTutorial tutorial in additionalTutorials)
+                {
+                    if (tutorial == null || tutorial.puzzle != puzzle) continue;
+                    activePuzzle = puzzle;
+                    activeSteps = tutorial.steps;
+                    activeRequireHint = tutorial.requireHintBeforeFinish;
+                    activeHintInstructionText = tutorial.hintInstructionText;
+                    activeCompletionText = tutorial.completionText;
+                    break;
+                }
+            }
+            active = activePuzzle != null;
             hintSeen = false; waitingForHint = false; currentStep = -1; clock = 0;
             ShowInstruction(null);
             if (!active) { arrow.gameObject.SetActive(false); return; }
@@ -124,8 +177,8 @@ namespace WordCreation.SeekWords
 
         int AnswerIndex(string answer)
         {
-            for (int i = 0; i < tutorialPuzzle.words.Length; i++)
-                if (SeekWordsState.Normalize(tutorialPuzzle.words[i].answer) == SeekWordsState.Normalize(answer)) return i;
+            for (int i = 0; i < activePuzzle.words.Length; i++)
+                if (SeekWordsState.Normalize(activePuzzle.words[i].answer) == SeekWordsState.Normalize(answer)) return i;
             return -1;
         }
 
@@ -142,9 +195,9 @@ namespace WordCreation.SeekWords
         void RefreshStep()
         {
             if (!active || manager.State == null || advanceRoutine != null) return;
-            for (int i = 0; steps != null && i < steps.Length; i++)
+            for (int i = 0; activeSteps != null && i < activeSteps.Length; i++)
             {
-                SeekWordsTutorialStep step = steps[i];
+                SeekWordsTutorialStep step = activeSteps[i];
                 if (step == null) { Fail("Stepsに空の要素があります。"); return; }
                 int index = AnswerIndex(step.answer);
                 if (index < 0) { Fail("StepsのAnswerは問題DataのWordsと同じにしてください。"); return; }
@@ -177,18 +230,18 @@ namespace WordCreation.SeekWords
             }
             currentStep = -1;
             manager.SetTutorialGuidance(null, null);
-            if (requireHintBeforeFinish && !hintSeen)
+            if (activeRequireHint && !hintSeen)
             {
                 if (manager.hintButton == null || manager.hintView == null || !manager.hintView.HasNextHint)
                 { Fail("ヒント練習にはHint Button・Hint View・問題DataのHint Illustrationsが必要です。"); return; }
                 waitingForHint = true; clock = 0;
                 arrow.PointAt((RectTransform)manager.hintButton.transform, hintArrowOffset);
-                ShowInstruction(hintInstructionText);
+                ShowInstruction(activeHintInstructionText);
                 return;
             }
             waitingForHint = false;
             arrow.gameObject.SetActive(false);
-            ShowInstruction(completionText);
+            ShowInstruction(activeCompletionText);
             advanceRoutine = StartCoroutine(AdvanceAfterDelay());
         }
 
@@ -197,10 +250,12 @@ namespace WordCreation.SeekWords
             manager.SetInputEnabled(false);
             yield return new WaitForSecondsRealtime(Mathf.Max(0, nextPuzzleDelay));
             advanceRoutine = null;
-            if (!active || manager.ActivePuzzle != tutorialPuzzle || !manager.State.IsComplete) yield break;
+            if (!active || manager.ActivePuzzle != activePuzzle || !manager.State.IsComplete) yield break;
             manager.ClearTutorialGuidance();
             manager.SetInputEnabled(true);
-            if (stageSequence == null || !stageSequence.ShouldWaitForButton(tutorialPuzzle))
+            if (stageSequence != null && stageSequence.ShouldWaitForButton(activePuzzle))
+                stageSequence.ShowAdvanceButtonForCurrentPuzzle(activePuzzle);
+            else
                 manager.ConfirmBoard();
         }
 

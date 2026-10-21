@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7296655167295912565
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7377208637701376639}
+  - component: {fileID: 1043493269499054961}
+  m_Layer: 0
+  m_Name: CrossManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7377208637701376639
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7296655167295912565}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 202.65909, y: 133.56273, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1043493269499054961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7296655167295912565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbf9b8fc71a54dd3a8ea39c60130e5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SwapCrossword.SwapCrosswordManager
+  puzzles:
+  - {fileID: 0}
+  boardRoot: {fileID: 0}
+  grid: {fileID: 0}
+  cellTemplate: {fileID: 0}
+  cluesText: {fileID: 0}
+  progressText: {fileID: 0}
+  feedbackText: {fileID: 0}
+  resetButton: {fileID: 0}
+  undoButton: {fileID: 0}
+  continueButton: {fileID: 0}
+  normalColor: {r: 0.941, g: 0.918, b: 0.839, a: 1}
+  fixedColor: {r: 0.173, g: 0.271, b: 0.396, a: 1}
+  selectedColor: {r: 0.275, g: 0.843, b: 0.929, a: 1}
+  letterColor: {r: 0.067, g: 0.137, b: 0.227, a: 1}
+  fixedLetterColor: {r: 0.941, g: 0.918, b: 0.839, a: 1}
+  onBoardSolved:
+    m_PersistentCalls:
+      m_Calls: []
+  onBoardConfirmed:
+    m_PersistentCalls:
+      m_Calls: []
+  onStageCompleted:
+    m_PersistentCalls:
+      m_Calls: []
