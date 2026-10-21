@@ -1,0 +1,2262 @@
+fileFormatVersion: 2
+guid: f9f177ed196af4ce782a5f46db4e245c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3410558286435404745
+    second: Hana_0
+  - first:
+      213: -9053211381779649493
+    second: Hana_1
+  - first:
+      213: -739071299151114969
+    second: Hana_2
+  - first:
+      213: 5577815835803758553
+    second: Hana_3
+  - first:
+      213: 8617964060504602323
+    second: Hana_4
+  - first:
+      213: 4424916239776951783
+    second: Hana_5
+  - first:
+      213: -5834727002779182377
+    second: Hana_6
+  - first:
+      213: -7783526222403568079
+    second: Hana_7
+  - first:
+      213: 1888397136276233900
+    second: Hana_8
+  - first:
+      213: 7907652342204080195
+    second: Hana_9
+  - first:
+      213: 3290527439821035293
+    second: Hana_10
+  - first:
+      213: 1905653307447530102
+    second: Hana_11
+  - first:
+      213: -983568982946606903
+    second: Hana_12
+  - first:
+      213: -7371420781930353927
+    second: Hana_13
+  - first:
+      213: -1929351715845286732
+    second: Hana_14
+  - first:
+      213: -3887464650151647270
+    second: Hana_15
+  - first:
+      213: -4644905551889122035
+    second: Hana_16
+  - first:
+      213: -9048113441142728008
+    second: Hana_17
+  - first:
+      213: 7605220160992459685
+    second: Hana_18
+  - first:
+      213: -3520717722690451205
+    second: Hana_19
+  - first:
+      213: -8932380291905504375
+    second: Hana_20
+  - first:
+      213: 8174611611079520131
+    second: Hana_21
+  - first:
+      213: -3968766254895794719
+    second: Hana_22
+  - first:
+      213: -4164895331870793060
+    second: Hana_23
+  - first:
+      213: 5140607605760191885
+    second: Hana_24
+  - first:
+      213: -5819390353120199088
+    second: Hana_25
+  - first:
+      213: 6300415341405753293
+    second: Hana_26
+  - first:
+      213: 6746188415921234514
+    second: Hana_27
+  - first:
+      213: -6355356833567927070
+    second: Hana_28
+  - first:
+      213: -9170697808188421130
+    second: Hana_29
+  - first:
+      213: -4712383189748478947
+    second: Hana_30
+  - first:
+      213: -7053683816977771600
+    second: Hana_31
+  - first:
+      213: 3562860235475886454
+    second: Hana_32
+  - first:
+      213: 1059679156862266668
+    second: Hana_33
+  - first:
+      213: 98395445164495100
+    second: Hana_34
+  - first:
+      213: -2600646835930413700
+    second: Hana_35
+  - first:
+      213: 1565504444321448473
+    second: Hana_36
+  - first:
+      213: 7334347863842073005
+    second: Hana_37
+  - first:
+      213: -5267063412230538458
+    second: Hana_38
+  - first:
+      213: -6860016753336595083
+    second: Hana_39
+  - first:
+      213: 1981428340586637562
+    second: Hana_40
+  - first:
+      213: 7033561325432887260
+    second: Hana_41
+  - first:
+      213: -8684200991583520548
+    second: Hana_42
+  - first:
+      213: 3569371990989140574
+    second: Hana_43
+  - first:
+      213: 6047681914413363328
+    second: Hana_44
+  - first:
+      213: 3684808682268141145
+    second: Hana_45
+  - first:
+      213: 3165041227714913728
+    second: Hana_46
+  - first:
+      213: 1381870938516595403
+    second: Hana_47
+  - first:
+      213: -2126784324985385872
+    second: Hana_48
+  - first:
+      213: 5643134416211358740
+    second: Hana_49
+  - first:
+      213: -5384210879551956041
+    second: Hana_50
+  - first:
+      213: 2937912716504519350
+    second: Hana_51
+  - first:
+      213: 7151219586738888211
+    second: Hana_52
+  - first:
+      213: -3837317011305019050
+    second: Hana_53
+  - first:
+      213: -121383995717280328
+    second: Hana_54
+  - first:
+      213: 4903264022546231714
+    second: Hana_55
+  - first:
+      213: 4464663779571941837
+    second: Hana_56
+  - first:
+      213: 3794776469841819459
+    second: Hana_57
+  - first:
+      213: -1996155766728450258
+    second: Hana_58
+  - first:
+      213: 8921414483090143778
+    second: Hana_59
+  - first:
+      213: -7756017507488878754
+    second: Hana_60
+  - first:
+      213: 5008283560091047386
+    second: Hana_61
+  - first:
+      213: 8811852811996622370
+    second: Hana_62
+  - first:
+      213: 4753476513871053138
+    second: Hana_63
+  - first:
+      213: -7494149383426044402
+    second: Hana_64
+  - first:
+      213: 6891168872673179550
+    second: Hana_65
+  - first:
+      213: 8095434572790934873
+    second: Hana_66
+  - first:
+      213: 8520271856966271153
+    second: Hana_67
+  - first:
+      213: 6672170960596583615
+    second: Hana_68
+  - first:
+      213: 6577663334171492991
+    second: Hana_69
+  - first:
+      213: 7435622142273626338
+    second: Hana_70
+  - first:
+      213: -4373144080007066016
+    second: Hana_71
+  - first:
+      213: 3126661966828926957
+    second: Hana_72
+  - first:
+      213: 3673002663533115969
+    second: Hana_73
+  - first:
+      213: -58234399790660753
+    second: Hana_74
+  - first:
+      213: 5528719889437421735
+    second: Hana_75
+  - first:
+      213: 2224368319992445287
+    second: Hana_76
+  - first:
+      213: -7125011440756240642
+    second: Hana_77
+  - first:
+      213: -3149243871448373906
+    second: Hana_78
+  - first:
+      213: -7806666510772435228
+    second: Hana_79
+  - first:
+      213: 473150893294907309
+    second: Hana_80
+  - first:
+      213: -544964919391953450
+    second: Hana_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hana_0
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 70
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb4fbc01bcb45f20800000000000000
+      internalID: 3410558286435404745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_1
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 65
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2c2088d6388c5280800000000000000
+      internalID: -9053211381779649493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 70
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d4966b19a4eb5f0800000000000000
+      internalID: -739071299151114969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 72
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dfa1ab33f1686d40800000000000000
+      internalID: 5577815835803758553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_4
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6b57137a8299770800000000000000
+      internalID: 8617964060504602323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_5
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 69
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed23c830e5786d30800000000000000
+      internalID: 4424916239776951783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_6
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 65
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da97f564b2e60fa0800000000000000
+      internalID: -5834727002779182377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_7
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 68
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13e72bdb32c5bf390800000000000000
+      internalID: -7783526222403568079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_8
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 68
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae1c96b03fe43a10800000000000000
+      internalID: 1888397136276233900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_9
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 70
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3402c50a8ef9dbd60800000000000000
+      internalID: 7907652342204080195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_10
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 58
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d175536c54d4aad20800000000000000
+      internalID: 3290527439821035293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_11
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 61
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6725577269d327a10800000000000000
+      internalID: 1905653307447530102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_12
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 56
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0106f9839a952f0800000000000000
+      internalID: -983568982946606903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_13
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 61
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9faeb13bad373b990800000000000000
+      internalID: -7371420781930353927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_14
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 56
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b4504a26d09935e0800000000000000
+      internalID: -1929351715845286732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 55
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad7a2d25f73fc0ac0800000000000000
+      internalID: -3887464650151647270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_16
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 56
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0db864a20bf98fb0800000000000000
+      internalID: -4644905551889122035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_17
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 61
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ba1045a3c4ae6280800000000000000
+      internalID: -9048113441142728008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_18
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 56
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab3896317b2b8960800000000000000
+      internalID: 7605220160992459685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_19
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 63
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf80d9082e5e32fc0800000000000000
+      internalID: -3520717722690451205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_20
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 59
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98bb546437fc90480800000000000000
+      internalID: -8932380291905504375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_21
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 59
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38fad2703fd027170800000000000000
+      internalID: 8174611611079520131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_22
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 51
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5f06c5e1c1ce8c0800000000000000
+      internalID: -3968766254895794719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_23
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 50
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92a82123c15336c0800000000000000
+      internalID: -4164895331870793060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_24
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 48
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8de10f916b175740800000000000000
+      internalID: 5140607605760191885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_25
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 50
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e7fe86e4f5d3fa0800000000000000
+      internalID: -5819390353120199088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_26
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 47
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf49e93f529f6750800000000000000
+      internalID: 6300415341405753293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_27
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 46
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25227d61f964f9d50800000000000000
+      internalID: 6746188415921234514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 46
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e4155ac1ac3dc7a0800000000000000
+      internalID: -6355356833567927070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_29
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 48
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbc9709ee22bb080800000000000000
+      internalID: -9170697808188421130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_30
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 51
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1c0589c4704a9eb0800000000000000
+      internalID: -4712383189748478947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_31
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 51
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b35e13c0f74c1e90800000000000000
+      internalID: -7053683816977771600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_32
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 47
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671a7efd182d17130800000000000000
+      internalID: 3562860235475886454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_33
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 52
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2d29a8249cb4be00800000000000000
+      internalID: 1059679156862266668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_34
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 49
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf0db84d2229d5100800000000000000
+      internalID: 98395445164495100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_35
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 54
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75cf164b75a8ebd0800000000000000
+      internalID: -2600646835930413700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_36
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 48
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 912431a6ff9c9b510800000000000000
+      internalID: 1565504444321448473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_37
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 43
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9a37be586d8c560800000000000000
+      internalID: 7334347863842073005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_38
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 40
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62bba809bb1a7e6b0800000000000000
+      internalID: -5267063412230538458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_39
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 45
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57dc428db135cc0a0800000000000000
+      internalID: -6860016753336595083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_40
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 42
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af8ee84e3927f7b10800000000000000
+      internalID: 1981428340586637562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_41
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 40
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd75a5492ca3c9160800000000000000
+      internalID: 7033561325432887260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_42
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 45
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd8b19285358b7780800000000000000
+      internalID: -8684200991583520548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_43
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 39
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52f22a1ae4f88130800000000000000
+      internalID: 3569371990989140574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_44
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 41
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080b92fb8aeade350800000000000000
+      internalID: 6047681914413363328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_45
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 37
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9562edb39f1132330800000000000000
+      internalID: 3684808682268141145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_46
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 37
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5e96d3a3c7ceb20800000000000000
+      internalID: 3165041227714913728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_47
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 40
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2a7bf0c446d2310800000000000000
+      internalID: 1381870938516595403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_48
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 42
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c8063bce42c72e0800000000000000
+      internalID: -2126784324985385872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_49
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 42
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4143f0a5ad0705e40800000000000000
+      internalID: 5643134416211358740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_50
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 41
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb13885bb07745b0800000000000000
+      internalID: -5384210879551956041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_51
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b2da58cc0095c820800000000000000
+      internalID: 2937912716504519350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_52
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 43
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e136a435c3e3360800000000000000
+      internalID: 7151219586738888211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_53
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 40
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659c99a528c1fbac0800000000000000
+      internalID: -3837317011305019050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_54
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd9ad526e1c05ef0800000000000000
+      internalID: -121383995717280328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_55
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 31
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a132df56a4eb0440800000000000000
+      internalID: 4903264022546231714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_56
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 29
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc140fe7d0ca5fd30800000000000000
+      internalID: 4464663779571941837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_57
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 34
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 347beeef711c9a430800000000000000
+      internalID: 3794776469841819459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_58
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 29
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f9dcff7ea3c44e0800000000000000
+      internalID: -1996155766728450258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_59
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 30
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22afc96643b3fcb70800000000000000
+      internalID: 8921414483090143778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_60
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 27
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5f2a6a8b271d5490800000000000000
+      internalID: -7756017507488878754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_61
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 34
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad5d7a5ec5ff08540800000000000000
+      internalID: 5008283560091047386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_62
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 32
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ee510027df94a70800000000000000
+      internalID: 8811852811996622370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_63
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 32
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 251427154bdb7f140800000000000000
+      internalID: 4753476513871053138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_64
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 31
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e8d2b67de6ff790800000000000000
+      internalID: -7494149383426044402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_65
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 26
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e97f9e6249952af50800000000000000
+      internalID: 6891168872673179550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_66
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 18
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95dae9d3ad2c85070800000000000000
+      internalID: 8095434572790934873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_67
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 20
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b08b309c161e3670800000000000000
+      internalID: 8520271856966271153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_68
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 25
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb449035320589c50800000000000000
+      internalID: 6672170960596583615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_69
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 20
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f724765d3fd884b50800000000000000
+      internalID: 6577663334171492991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_70
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 19
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0af3a51f2a03760800000000000000
+      internalID: 7435622142273626338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_71
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 21
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e839f01a87f43c0800000000000000
+      internalID: -4373144080007066016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_72
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 26
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7ff893e72246b20800000000000000
+      internalID: 3126661966828926957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_73
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 18
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14a74fa467029f230800000000000000
+      internalID: 3673002663533115969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_74
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 24
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6305c63f1c113ff0800000000000000
+      internalID: -58234399790660753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_75
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 21
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0fd807275f9bc40800000000000000
+      internalID: 5528719889437421735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_76
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 26
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76938caa33b8ede10800000000000000
+      internalID: 2224368319992445287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_77
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe412538dfde1d90800000000000000
+      internalID: -7125011440756240642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_78
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 16
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e656e336263ab44d0800000000000000
+      internalID: -3149243871448373906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_79
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e688718b2629a390800000000000000
+      internalID: -7806666510772435228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_80
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 7
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf60080b38f09600800000000000000
+      internalID: 473150893294907309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hana_81
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 16
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ddd79c0b45ef68f0800000000000000
+      internalID: -544964919391953450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hana_0: 3410558286435404745
+      Hana_1: -9053211381779649493
+      Hana_10: 3290527439821035293
+      Hana_11: 1905653307447530102
+      Hana_12: -983568982946606903
+      Hana_13: -7371420781930353927
+      Hana_14: -1929351715845286732
+      Hana_15: -3887464650151647270
+      Hana_16: -4644905551889122035
+      Hana_17: -9048113441142728008
+      Hana_18: 7605220160992459685
+      Hana_19: -3520717722690451205
+      Hana_2: -739071299151114969
+      Hana_20: -8932380291905504375
+      Hana_21: 8174611611079520131
+      Hana_22: -3968766254895794719
+      Hana_23: -4164895331870793060
+      Hana_24: 5140607605760191885
+      Hana_25: -5819390353120199088
+      Hana_26: 6300415341405753293
+      Hana_27: 6746188415921234514
+      Hana_28: -6355356833567927070
+      Hana_29: -9170697808188421130
+      Hana_3: 5577815835803758553
+      Hana_30: -4712383189748478947
+      Hana_31: -7053683816977771600
+      Hana_32: 3562860235475886454
+      Hana_33: 1059679156862266668
+      Hana_34: 98395445164495100
+      Hana_35: -2600646835930413700
+      Hana_36: 1565504444321448473
+      Hana_37: 7334347863842073005
+      Hana_38: -5267063412230538458
+      Hana_39: -6860016753336595083
+      Hana_4: 8617964060504602323
+      Hana_40: 1981428340586637562
+      Hana_41: 7033561325432887260
+      Hana_42: -8684200991583520548
+      Hana_43: 3569371990989140574
+      Hana_44: 6047681914413363328
+      Hana_45: 3684808682268141145
+      Hana_46: 3165041227714913728
+      Hana_47: 1381870938516595403
+      Hana_48: -2126784324985385872
+      Hana_49: 5643134416211358740
+      Hana_5: 4424916239776951783
+      Hana_50: -5384210879551956041
+      Hana_51: 2937912716504519350
+      Hana_52: 7151219586738888211
+      Hana_53: -3837317011305019050
+      Hana_54: -121383995717280328
+      Hana_55: 4903264022546231714
+      Hana_56: 4464663779571941837
+      Hana_57: 3794776469841819459
+      Hana_58: -1996155766728450258
+      Hana_59: 8921414483090143778
+      Hana_6: -5834727002779182377
+      Hana_60: -7756017507488878754
+      Hana_61: 5008283560091047386
+      Hana_62: 8811852811996622370
+      Hana_63: 4753476513871053138
+      Hana_64: -7494149383426044402
+      Hana_65: 6891168872673179550
+      Hana_66: 8095434572790934873
+      Hana_67: 8520271856966271153
+      Hana_68: 6672170960596583615
+      Hana_69: 6577663334171492991
+      Hana_7: -7783526222403568079
+      Hana_70: 7435622142273626338
+      Hana_71: -4373144080007066016
+      Hana_72: 3126661966828926957
+      Hana_73: 3673002663533115969
+      Hana_74: -58234399790660753
+      Hana_75: 5528719889437421735
+      Hana_76: 2224368319992445287
+      Hana_77: -7125011440756240642
+      Hana_78: -3149243871448373906
+      Hana_79: -7806666510772435228
+      Hana_8: 1888397136276233900
+      Hana_80: 473150893294907309
+      Hana_81: -544964919391953450
+      Hana_9: 7907652342204080195
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

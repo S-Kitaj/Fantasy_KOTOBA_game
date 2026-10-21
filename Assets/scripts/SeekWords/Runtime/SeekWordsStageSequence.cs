@@ -1,6 +1,8 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace WordCreation.SeekWords
 {
@@ -13,6 +15,8 @@ namespace WordCreation.SeekWords
         public SeekWordsData[] puzzles;
         [Tooltip("各盤面を解いた後の進み方。Puzzlesと同じ順番・要素数で設定します。空の場合は途中がButton、最後がAutomaticです。")]
         public SeekWordsAdvanceMode[] advanceModes = new SeekWordsAdvanceMode[0];
+        [Tooltip("盤面ごとの『次へ』ボタン。Puzzlesと同じ要素数にし、Element 0は1問目を解いた後のボタンです。Automaticの盤面はNoneで構いません。空の場合はManagerのContinue Buttonを使います。")]
+        public Button[] advanceButtons = new Button[0];
         [Tooltip("チュートリアルが別のオブジェクトにある場合だけ指定します。未指定ならManagerと同じオブジェクトから探します。")]
         public SeekWordsTutorialGuide tutorialGuide;
         [Tooltip("Automaticの盤面を解いてから次に進むまでの秒数です。")]
@@ -24,6 +28,9 @@ namespace WordCreation.SeekWords
         int currentIndex;
         bool running;
         Coroutine advanceRoutine;
+        readonly List<Button> boundButtons = new List<Button>();
+
+        bool HasCustomButtons => advanceButtons != null && advanceButtons.Length > 0;
 
         void Awake()
         {
@@ -47,8 +54,21 @@ namespace WordCreation.SeekWords
             { Debug.LogWarning("Stage SequenceにManagerとPuzzlesを設定してください。", this); return; }
             if (advanceModes != null && advanceModes.Length > 0 && advanceModes.Length != puzzles.Length)
             { Debug.LogWarning("Advance Modesの要素数をPuzzlesと同じにしてください。", this); return; }
+            if (HasCustomButtons && advanceButtons.Length != puzzles.Length)
+            { Debug.LogWarning("Advance Buttonsの要素数をPuzzlesと同じにしてください。", this); return; }
             if (onPuzzleAdvanced != null && onPuzzleAdvanced.Length > 0 && onPuzzleAdvanced.Length != puzzles.Length)
             { Debug.LogWarning("On Puzzle Advancedの要素数をPuzzlesと同じにしてください。", this); return; }
+            if (HasCustomButtons)
+            {
+                var assigned = new HashSet<Button>();
+                for (int i = 0; i < puzzles.Length; i++)
+                {
+                    if (ModeFor(i) == SeekWordsAdvanceMode.Button && advanceButtons[i] == null)
+                    { Debug.LogWarning("Buttonの盤面にはAdvance ButtonsのElement " + i + "を設定してください。", this); return; }
+                    if (advanceButtons[i] != null && !assigned.Add(advanceButtons[i]))
+                    { Debug.LogWarning("Advance Buttonsには盤面ごとに異なるボタンを設定してください。", this); return; }
+                }
+            }
             // 途中で空の盤面に進まないよう、開始前に全データを確認する。
             foreach (SeekWordsData puzzle in puzzles)
             {
@@ -56,13 +76,60 @@ namespace WordCreation.SeekWords
                 try { puzzle.CreateState(); }
                 catch (System.ArgumentException error) { Debug.LogWarning(error.Message, this); return; }
             }
+            BindAdvanceButtons();
+            HideAdvanceButtons();
             currentIndex = 0; running = true;
             manager.LoadPuzzle(puzzles[currentIndex]);
+        }
+
+        void BindAdvanceButtons()
+        {
+            foreach (Button button in boundButtons)
+                if (button != null) button.onClick.RemoveListener(manager.ConfirmBoard);
+            boundButtons.Clear();
+            if (!HasCustomButtons) return;
+
+            // Managerの共通ボタンが設定されたままでも二重表示しない。
+            if (manager.continueButton != null)
+            {
+                Button oldButton = manager.continueButton;
+                oldButton.onClick.RemoveListener(manager.ConfirmBoard);
+                oldButton.gameObject.SetActive(false);
+                manager.continueButton = null;
+            }
+            foreach (Button button in advanceButtons)
+            {
+                if (button == null) continue;
+                button.onClick.AddListener(manager.ConfirmBoard);
+                boundButtons.Add(button);
+            }
+        }
+
+        void HideAdvanceButtons()
+        {
+            if (!HasCustomButtons) return;
+            foreach (Button button in advanceButtons)
+            {
+                if (button == null) continue;
+                button.interactable = false;
+                button.gameObject.SetActive(false);
+            }
+        }
+
+        void ShowCurrentAdvanceButton()
+        {
+            if (!HasCustomButtons || currentIndex < 0 || currentIndex >= advanceButtons.Length) return;
+            HideAdvanceButtons();
+            Button button = advanceButtons[currentIndex];
+            if (button == null) return;
+            button.gameObject.SetActive(true);
+            button.interactable = true;
         }
 
         void Advance()
         {
             if (!running) return;
+            HideAdvanceButtons();
             if (onPuzzleAdvanced != null && onPuzzleAdvanced.Length == puzzles.Length)
                 onPuzzleAdvanced[currentIndex]?.Invoke();
             currentIndex++;
@@ -76,8 +143,12 @@ namespace WordCreation.SeekWords
 
             // チュートリアルはヒント練習などを終えてからGuide自身がConfirmBoardする。
             if (tutorialGuide != null && tutorialGuide.isActiveAndEnabled
-                && manager.ActivePuzzle == tutorialGuide.tutorialPuzzle) return;
-            if (ModeFor(currentIndex) == SeekWordsAdvanceMode.Button) return;
+                && tutorialGuide.HasTutorialFor(manager.ActivePuzzle)) return;
+            if (ModeFor(currentIndex) == SeekWordsAdvanceMode.Button)
+            {
+                ShowCurrentAdvanceButton();
+                return;
+            }
 
             manager.SetInputEnabled(false);
             if (manager.continueButton != null) manager.continueButton.gameObject.SetActive(false);
@@ -99,6 +170,15 @@ namespace WordCreation.SeekWords
                 && ModeFor(currentIndex) == SeekWordsAdvanceMode.Button;
         }
 
+        // Tutorial Guideの指示が終わったときに呼ぶ。
+        public void ShowAdvanceButtonForCurrentPuzzle(SeekWordsData board)
+        {
+            if (!ShouldWaitForButton(board) || manager.State == null || !manager.State.IsComplete) return;
+            if (HasCustomButtons) ShowCurrentAdvanceButton();
+            else if (manager.continueButton != null)
+                manager.continueButton.gameObject.SetActive(true);
+        }
+
         IEnumerator AdvanceAfterDelay(int boardIndex, SeekWordsData board)
         {
             yield return new WaitForSecondsRealtime(Mathf.Max(0, nextPuzzleDelay));
@@ -112,6 +192,7 @@ namespace WordCreation.SeekWords
 
         void CancelAdvance()
         {
+            HideAdvanceButtons();
             if (advanceRoutine == null) return;
             StopCoroutine(advanceRoutine);
             advanceRoutine = null;
@@ -122,6 +203,7 @@ namespace WordCreation.SeekWords
         {
             if (!running) return;
             running = false;
+            HideAdvanceButtons();
             manager.SetInputEnabled(false);
             // SetInputEnabled 内の Refresh はクリア済みボタンを再表示するため、完了時に隠す。
             if (manager.continueButton != null)
@@ -133,6 +215,8 @@ namespace WordCreation.SeekWords
         {
             CancelAdvance();
             if (manager == null) return;
+            foreach (Button button in boundButtons)
+                if (button != null) button.onClick.RemoveListener(manager.ConfirmBoard);
             manager.onBoardConfirmed.RemoveListener(Advance);
             manager.onBoardSolved.RemoveListener(OnBoardSolved);
             manager.onBoardUnsolved.RemoveListener(CancelAdvance);

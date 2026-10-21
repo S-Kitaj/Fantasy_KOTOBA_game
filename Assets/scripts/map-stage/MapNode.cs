@@ -11,6 +11,8 @@ public class MapNode : MonoBehaviour, IPointerClickHandler
 
     public int nodeId;                 // 家は0、ステージ1は1…のように設定
     public string stageSceneName;     // Inspectorで開きたいシーン名を設定
+    [Tooltip("ステージ選択パネルに表示する名前。空ならシーン名を表示します。")]
+    public string stageDisplayName;
 
     [Tooltip("ここに登録したノードを全てクリアすると解放されます。空なら最初から解放されています。")]
     public MapNode[] requiredNodes;

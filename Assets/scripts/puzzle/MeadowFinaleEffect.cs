@@ -6,7 +6,14 @@ using UnityEngine.UI;
 public class MeadowFinaleEffect : MonoBehaviour
 {
     [SerializeField] private RectTransform windowMask;
+    [Tooltip("Window Mask の子にある原っぱの Image。初期状態で非表示でも演出開始時に有効にします。")]
+    [SerializeField] private Image meadowImage;
     [SerializeField] private Image outdoorHuu;
+    [Header("Clear Panel")]
+    [Tooltip("原っぱの演出後に表示する TutorialCompleteUI。sceneChanger を指定します。")]
+    [SerializeField] private TutorialCompleteUI completeUI;
+    [Tooltip("チュートリアルのクリアをマップ用に保存する StageClearRecorder。Node Id は家の MapNode と揃えます。")]
+    [SerializeField] private StageClearRecorder clearRecorder;
     [Header("Puzzle Timing")]
     [SerializeField] private WordPuzzleManager puzzleManager;
     [SerializeField] private WordPuzzleStageData tutorialStage;
@@ -24,13 +31,41 @@ public class MeadowFinaleEffect : MonoBehaviour
     [SerializeField, Min(0f)] private float expandSeconds = 1.5f;
     [SerializeField, Min(0f)] private float holdSeconds = 0.5f;
     private float previewStartedAt = -1f;
+    private bool clearPanelRequested;
+    private bool clearRecorded;
 
-    private void Awake() => ResetView();
+    private void Awake()
+    {
+        FindMeadowImage();
+        ResetView();
+    }
+
+    private void FindMeadowImage()
+    {
+        if (meadowImage != null || windowMask == null) return;
+
+        // Source Image が設定されていても、この参照が空だと草原は有効にならない。
+        Transform child = windowMask.Find("Harappa");
+        if (child != null) meadowImage = child.GetComponent<Image>();
+        if (meadowImage == null)
+        {
+            Image[] images = windowMask.GetComponentsInChildren<Image>(true);
+            foreach (Image image in images)
+            {
+                if (image.transform == windowMask) continue;
+                meadowImage = image;
+                break;
+            }
+        }
+    }
 
     public void ResetView()
     {
         previewStartedAt = -1f;
+        clearPanelRequested = false;
+        clearRecorded = false;
         if (windowMask != null) windowMask.gameObject.SetActive(false);
+        if (meadowImage != null) meadowImage.gameObject.SetActive(false);
         if (outdoorHuu != null) SetAlpha(outdoorHuu, 0f);
     }
 
@@ -54,7 +89,19 @@ public class MeadowFinaleEffect : MonoBehaviour
     private void BeginPreview()
     {
         if (windowMask == null) return;
+        FindMeadowImage();
         windowMask.gameObject.SetActive(true);
+        if (meadowImage != null)
+        {
+            meadowImage.gameObject.SetActive(true);
+            meadowImage.enabled = true;
+            SetAlpha(meadowImage, 1f);
+            ShowCanvasGroups(meadowImage);
+            if (!meadowImage.gameObject.activeInHierarchy)
+                Debug.LogError("MeadowFinaleEffect: 原っぱ Image の親が無効なので表示できません。", meadowImage);
+        }
+        else
+            Debug.LogError("MeadowFinaleEffect: Window Mask の子に原っぱの Image が見つかりません。Meadow Image に Harappa の Image を割り当ててください。", this);
         SetMask(windowPosition, windowSize);
         if (outdoorHuu != null) SetAlpha(outdoorHuu, 0f);
         previewStartedAt = Time.unscaledTime;
@@ -70,11 +117,16 @@ public class MeadowFinaleEffect : MonoBehaviour
 
         if (previewStartedAt < 0f) BeginPreview();
         outdoorHuu.gameObject.SetActive(true);
+        outdoorHuu.enabled = true;
+        ShowCanvasGroups(outdoorHuu);
         SetAlpha(outdoorHuu, 0f);
         float remainingPreview = windowPreviewSeconds - (Time.unscaledTime - previewStartedAt);
         if (remainingPreview > 0f)
             yield return new WaitForSecondsRealtime(remainingPreview);
         previewStartedAt = -1f;
+        // Stage Sequence の最終イベントで RevealEffect が再び隠した場合も戻す。
+        if (meadowImage != null) ShowCanvasGroups(meadowImage);
+        ShowCanvasGroups(outdoorHuu);
         float sunStartAlpha = taiyouImage != null ? taiyouImage.color.a : 0f;
 
         float elapsed = 0f;
@@ -108,6 +160,28 @@ public class MeadowFinaleEffect : MonoBehaviour
         }
 
         if (holdSeconds > 0f) yield return new WaitForSecondsRealtime(holdSeconds);
+
+        if (!clearRecorded)
+        {
+            if (clearRecorder == null)
+                Debug.LogError("MeadowFinaleEffect: Clear Recorder に StageClearRecorder を設定してください。記録しないと次のステージが解放されません。", this);
+            else
+            {
+                clearRecorder.RecordSeekWords();
+                clearRecorded = true;
+            }
+        }
+
+        if (completeUI != null && !clearPanelRequested)
+        {
+            if (!completeUI.isActiveAndEnabled)
+                Debug.LogError("MeadowFinaleEffect: Complete UI の付いた sceneChanger が無効です。パネル本体だけを非表示にしてください。", completeUI);
+            else
+            {
+                clearPanelRequested = true;
+                completeUI.ShowSeekWords();
+            }
+        }
     }
 
     private void SetMask(Vector2 position, Vector2 size)
@@ -122,5 +196,12 @@ public class MeadowFinaleEffect : MonoBehaviour
         Color color = image.color;
         color.a = alpha;
         image.color = color;
+    }
+
+    private static void ShowCanvasGroups(Image image)
+    {
+        // Image の Color が不透明でも、親を含む CanvasGroup が 0 なら描画されない。
+        foreach (CanvasGroup group in image.GetComponentsInParent<CanvasGroup>(true))
+            group.alpha = 1f;
     }
 }

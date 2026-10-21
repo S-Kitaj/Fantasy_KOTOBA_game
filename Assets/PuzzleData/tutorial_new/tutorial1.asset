@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cad47af17ec74f73897a497fa6aaf92, type: 3}
+  m_Name: tutorial1
+  m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SeekWords.SeekWordsData
+  rows:
+  - "\u3072\u304B\u304C"
+  - "\u304B\u308A\u307F"
+  words:
+  - answer: "\u3072\u304B\u308A"
+    clue: 
+  - answer: "\u304B\u304C\u307F"
+    clue: 
+  hintIllustrations:
+  - {fileID: -3324853168697899242, guid: e7ba83e5554ac42ec8706e5d909152dd, type: 3}

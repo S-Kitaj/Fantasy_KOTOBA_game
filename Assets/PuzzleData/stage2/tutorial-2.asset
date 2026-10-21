@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: tutorial-2
   m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SeekWords.SeekWordsData
   rows:
-  - "\u307F\u304F\u3089"
-  - "\u304B\u3046\u3052"
-  - "\u3065\u307F\u304D"
+  - "\u304F\u3089\u307F"
+  - "\u3046\u307F\u304B"
+  - "\u304D\u3052\u3065"
   words:
   - answer: "\u3046\u307F"
     clue: 
@@ -23,4 +23,7 @@ MonoBehaviour:
     clue: 
   - answer: "\u304F\u3089\u3052"
     clue: 
-  hintIllustrations: []
+  hintIllustrations:
+  - {fileID: 21300000, guid: a338c0b7bc8df4e25a713678d9d78c2f, type: 3}
+  - {fileID: 21300000, guid: ffa996e0cd0194d959338f6a263090b9, type: 3}
+  - {fileID: 21300000, guid: 88f5fd00ee9cc418ab5c484fb04aa359, type: 3}
