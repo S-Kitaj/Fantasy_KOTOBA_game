@@ -1288,8 +1288,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1/12
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 91a7c418f2ae3474281b9c49537edfbf, type: 2}
-  m_sharedMaterial: {fileID: 8100077305192844922, guid: 91a7c418f2ae3474281b9c49537edfbf, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 228f41fab0f1742f99651c85f39d73fd, type: 2}
+  m_sharedMaterial: {fileID: 3755098602514991282, guid: 228f41fab0f1742f99651c85f39d73fd, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1763,6 +1763,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SeekWords.SeekWordsCell
   letterText: {fileID: 0}
+  useMarkSize: {x: 2, y: 2}
+  useMarkGap: 2
+  useMarkTopPadding: 2
+  useMarkTextGap: 1
 --- !u!1 &7125903287636421029
 GameObject:
   m_ObjectHideFlags: 0
@@ -1926,12 +1930,17 @@ MonoBehaviour:
   selectedLineColor: {r: 0.06666667, g: 0.13725491, b: 0.22745098, a: 0.6156863}
   foundLineColor: {r: 0.08, g: 0.15, b: 0.22, a: 0.35}
   lineWidth: 6
+  doubleUseColor: {r: 0.28235295, g: 0.84313726, b: 0.92941177, a: 1}
+  doubleUseOnceColor: {r: 0.92941177, g: 0.54901963, b: 0.28235295, a: 1}
+  doubleUseFirstSelectedColor: {r: 0.2784314, g: 0.8352941, b: 0.5372549, a: 1}
+  doubleUseSecondSelectedColor: {r: 0.9647059, g: 0.8509804, b: 0.49803922, a: 1}
   audioSource: {fileID: 0}
   clickAudioSource: {fileID: 0}
   correctSound: {fileID: 8300000, guid: a543ff3c9e2d141e7a4c4d4f3de8b5ce, type: 3}
   incorrectSound: {fileID: 0}
   clickSound: {fileID: 8300000, guid: 33da44c15894f446495acaf356c559e0, type: 3}
   dragSound: {fileID: 8300000, guid: 33da44c15894f446495acaf356c559e0, type: 3}
+  doubleUseSound: {fileID: 0}
   hintSound: {fileID: 8300000, guid: f8b1b7f5f858045f9a36e7aa8d8a30e6, type: 3}
   wordEffects:
   - answer: "\u3046\u307F"

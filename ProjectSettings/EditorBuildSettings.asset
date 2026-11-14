@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/stage4_star.unity
     guid: c5c27f8dee10243b891af5ab60b34274
+  - enabled: 1
+    path: Assets/Scenes/side_island.unity
+    guid: 14a673fd296212c4586ca6a0d0642c6f
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

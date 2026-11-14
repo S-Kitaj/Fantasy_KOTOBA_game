@@ -34,6 +34,8 @@ MonoBehaviour:
     m_path: Assets/Scenes/stage3_town.unity
   - m_enabled: 1
     m_path: Assets/Scenes/stage4_star.unity
+  - m_enabled: 1
+    m_path: Assets/Scenes/side_island.unity
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
@@ -50,7 +52,7 @@ MonoBehaviour:
     - line: '|   useOnDemandResources: 0'
     - line: '|   accelerometerFrequency: 60'
     - line: '|   companyName: KitajimaShiori'
-    - line: '|   productName: Fantasy_KOTOBA_DEMO2'
+    - line: '|   productName: Fantasy_KOTOBA_DEMO2.1'
     - line: '|   defaultCursor: {instanceID: 0}'
     - line: '|   cursorHotspot: {x: 0, y: 0}'
     - line: '|   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b:
@@ -185,7 +187,7 @@ MonoBehaviour:
     - line: '|   loadStoreDebugModeEnabled: 0'
     - line: '|   visionOSBundleVersion: 1.0'
     - line: '|   tvOSBundleVersion: 1.0'
-    - line: '|   bundleVersion: 2.0'
+    - line: '|   bundleVersion: 2.1'
     - line: '|   preloadedAssets:'
     - line: '|   - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100,
         type: 3}'

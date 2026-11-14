@@ -2161,6 +2161,22 @@ PrefabInstance:
       propertyPath: m_text
       value: STAGE 2
       objectReference: {fileID: 0}
+    - target: {fileID: 7877006152760352511, guid: 3c9e22c9102ed473dabc8ede28bb59a6, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 228f41fab0f1742f99651c85f39d73fd, type: 2}
+    - target: {fileID: 7877006152760352511, guid: 3c9e22c9102ed473dabc8ede28bb59a6, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7877006152760352511, guid: 3c9e22c9102ed473dabc8ede28bb59a6, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 3755098602514991282, guid: 228f41fab0f1742f99651c85f39d73fd, type: 2}
+    - target: {fileID: 7877006152760352511, guid: 3c9e22c9102ed473dabc8ede28bb59a6, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
