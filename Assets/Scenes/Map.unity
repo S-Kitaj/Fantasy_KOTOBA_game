@@ -170,7 +170,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1780,6 +1780,7 @@ MonoBehaviour:
   character: {fileID: 66361693}
   startNode: {fileID: 558536466}
   moveTime: 0.3
+  openStageOnArrival: 0
   stageInfoPanel: {fileID: 712883334}
   stageNameText: {fileID: 1111241220}
   playButton: {fileID: 430927621}
