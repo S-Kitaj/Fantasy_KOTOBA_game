@@ -27,6 +27,6 @@ MonoBehaviour:
   - row: 2
     column: 2
   hintIllustrations:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: -756073468608263823, guid: 3809b7ff9200a45ff8b427e78588590e, type: 3}
+  - {fileID: 21300000, guid: cc728369a235b43cdbafb3ca90613ecf, type: 3}
+  - {fileID: 21300000, guid: 615de4168e7834f81852457f0b39bbbd, type: 3}

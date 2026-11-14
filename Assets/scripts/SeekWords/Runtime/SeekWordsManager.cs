@@ -27,6 +27,7 @@ namespace WordCreation.SeekWords
         public SeekWordsCell cellTemplate;
 
         [Header("Texts and Buttons")]
+        [Tooltip("文字パネル内の文字だけに適用します。ヒントや説明文のフォントは各TMP_Textで設定します。")]
         public TMP_FontAsset fontAsset;
         public TMP_Text selectedWordText;
         public TMP_Text cluesText;
@@ -51,6 +52,16 @@ namespace WordCreation.SeekWords
         [Tooltip("線の太さ（Canvas上の単位）。セルの幅・高さを超える太さにはなりません。")]
         [Min(0.1f)] public float lineWidth = 1.5f;
 
+        [Header("Double Use Cell Appearance")]
+        [Tooltip("まだ使っていない2回マスの色。")]
+        public Color doubleUseColor = new Color32(72, 215, 237, 255);
+        [Tooltip("1回正解に使用した後の色。文字は残り、もう1回選べます。")]
+        public Color doubleUseOnceColor = new Color32(237, 140, 72, 255);
+        [Tooltip("1回目の選択中の色。")]
+        public Color doubleUseFirstSelectedColor = new Color32(71, 213, 137, 255);
+        [Tooltip("2回目の選択中の色。2回目の正解後はUsed Colorになります。")]
+        public Color doubleUseSecondSelectedColor = new Color32(246, 217, 127, 255);
+
         [Header("Sounds (optional)")]
         public AudioSource audioSource;
         [Tooltip("クリック音・ドラッグ音用。未設定の場合はAudio Sourceを使います。")]
@@ -59,6 +70,8 @@ namespace WordCreation.SeekWords
         public AudioClip incorrectSound;
         public AudioClip clickSound;
         public AudioClip dragSound;
+        [Tooltip("2回マスを文字として選ぶときの専用音。クリックとドラッグの両方に使用します。未設定なら通常音。使い切った灰色マスは無音です。")]
+        public AudioClip doubleUseSound;
         public AudioClip hintSound;
 
         [Header("World Effects (optional)")]
@@ -72,6 +85,7 @@ namespace WordCreation.SeekWords
         public UnityEvent onBoardConfirmed = new UnityEvent();
 
         readonly List<SeekWordsCell> cells = new List<SeekWordsCell>();
+        readonly List<GameObject> generatedSlots = new List<GameObject>();
         SeekWordsState state;
         SeekWordsPathGraphic pathGraphic;
         bool dragging;
@@ -91,7 +105,8 @@ namespace WordCreation.SeekWords
         public Color FoundLineColor => usedColor;
         public Color SelectedLineColor => selectedColor;
         public float LineWidth => Mathf.Max(0.1f, lineWidth);
-        public RectTransform CellRect(int index) => index >= 0 && index < cells.Count ? (RectTransform)cells[index].transform : null;
+        public RectTransform CellRect(int index) => index >= 0 && index < cells.Count && cells[index] != null
+            ? (RectTransform)cells[index].transform : null;
 
         void Awake()
         {
@@ -136,9 +151,10 @@ namespace WordCreation.SeekWords
             // 前の盤面で作った世界は保持し、盤面の文字だけ入れ替える。
             state = next; activePuzzle = data; puzzle = data;
             confirmed = false; inputEnabled = true;
-            if (hintView != null) hintView.LoadHints(data.hintIllustrations);
-            foreach (SeekWordsCell cell in cells)
-                if (cell != null) { cell.gameObject.SetActive(false); Destroy(cell.gameObject); }
+            if (hintView != null) hintView.LoadHints(data.hintIllustrations, hintButton);
+            foreach (GameObject slot in generatedSlots)
+                if (slot != null) { slot.SetActive(false); Destroy(slot); }
+            generatedSlots.Clear();
             cells.Clear();
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = state.Columns;
@@ -148,11 +164,26 @@ namespace WordCreation.SeekWords
 
             for (int i = 0; i < state.CellCount; i++)
             {
+                if (!state.IsPlayable(i))
+                {
+                    // GridLayoutGroupに位置だけ確保させる。描画・クリック判定は持たない。
+                    var gap = new GameObject("Gap_" + i, typeof(RectTransform));
+                    gap.transform.SetParent(boardRoot, false);
+                    generatedSlots.Add(gap);
+                    cells.Add(null);
+                    continue;
+                }
                 SeekWordsCell cell = Instantiate(cellTemplate, boardRoot);
                 cell.name = "Cell_" + i;
                 cell.gameObject.SetActive(true);
                 cell.Setup(this, i, state.LetterAt(i));
+                if (fontAsset != null)
+                {
+                    TMP_Text letterText = cell.GetComponentInChildren<TMP_Text>(true);
+                    if (letterText != null) letterText.font = fontAsset;
+                }
                 cells.Add(cell);
+                generatedSlots.Add(cell.gameObject);
             }
             if (pathGraphic == null)
             {
@@ -167,8 +198,6 @@ namespace WordCreation.SeekWords
                 pathGraphic.Configure(this);
             }
             pathGraphic.transform.SetAsFirstSibling();
-            if (fontAsset != null)
-                foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>(true)) text.font = fontAsset;
             Canvas.ForceUpdateCanvases();
             LayoutRebuilder.ForceRebuildLayoutImmediate(boardRoot);
             ShowFeedback("言葉を探そう");
@@ -221,8 +250,8 @@ namespace WordCreation.SeekWords
             if (eventData.button != PointerEventData.InputButton.Left || cell.Owner != this) return;
             if (tutorialActive && (tutorialRoute == null || tutorialRoute.Length == 0
                 || cell.Index != tutorialRoute[0])) return;
-            Play(clickSound, clickAudioSource);
             if (!state.Begin(cell.Index)) return;
+            PlayCellSound(cell.Index, clickSound);
             dragging = true; pointerId = eventData.pointerId;
             ShowFeedback(""); Refresh();
         }
@@ -235,7 +264,7 @@ namespace WordCreation.SeekWords
             SeekWordsCell cell = hit.GetComponentInParent<SeekWordsCell>();
             if (cell != null && cell.Owner == this && CanFollowGuideTo(cell.Index) && state.Extend(cell.Index))
             {
-                if (!state.IsUsed(cell.Index)) Play(dragSound, clickAudioSource);
+                PlayCellSound(cell.Index, dragSound);
                 Refresh();
             }
         }
@@ -333,7 +362,7 @@ namespace WordCreation.SeekWords
             if (state == null) return;
             for (int i = 0; i < cells.Count; i++)
                 if (cells[i] != null)
-                    cells[i].SetAppearance(state.IsUsed(i) ? usedColor : state.IsSelected(i) ? selectedColor : normalColor, letterColor);
+                    cells[i].SetAppearance(CellFillColor(i), letterColor);
             if (selectedWordText != null)
                 selectedWordText.text = $"{state.FoundCount}/{state.AnswerCount}";
             if (cluesText != null && activePuzzle != null)
@@ -359,6 +388,27 @@ namespace WordCreation.SeekWords
                 continueButton.interactable = !confirmed && inputEnabled;
             }
             if (pathGraphic != null) pathGraphic.SetVerticesDirty();
+        }
+
+        Color CellFillColor(int index)
+        {
+            if (state.IsUsed(index)) return usedColor;
+            if (state.IsDoubleUse(index))
+            {
+                bool firstUse = state.UseCountAt(index) == 0;
+                if (state.IsSelected(index))
+                    return firstUse ? doubleUseFirstSelectedColor : doubleUseSecondSelectedColor;
+                return firstUse ? doubleUseColor : doubleUseOnceColor;
+            }
+            return state.IsSelected(index) ? selectedColor : normalColor;
+        }
+
+        void PlayCellSound(int index, AudioClip normalSound)
+        {
+            if (state.IsUsed(index)) return;
+            AudioClip clip = state.IsDoubleUse(index) && doubleUseSound != null
+                ? doubleUseSound : normalSound;
+            Play(clip, clickAudioSource);
         }
 
         void ShowFeedback(string message)
