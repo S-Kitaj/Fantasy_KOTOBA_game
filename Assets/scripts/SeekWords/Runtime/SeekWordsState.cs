@@ -20,7 +20,8 @@ namespace WordCreation.SeekWords
         readonly string[] letters;
         readonly bool[] empty;
         readonly string[] answers;
-        readonly bool[] used;
+        readonly int[] useCounts;
+        readonly int[] maxUses;
         readonly bool[] found;
         readonly List<int> selection = new List<int>();
         readonly List<int> route = new List<int>();
@@ -45,7 +46,7 @@ namespace WordCreation.SeekWords
             }
         }
 
-        public SeekWordsState(string[] rowTexts, string[] answerTexts)
+        public SeekWordsState(string[] rowTexts, string[] answerTexts, IEnumerable<int> doubleUseCells = null)
         {
             if (rowTexts == null || rowTexts.Length == 0)
                 throw new ArgumentException("Rowsに盤面の行を設定してください。");
@@ -85,7 +86,16 @@ namespace WordCreation.SeekWords
                 if (Elements(answers[i]).Length > playableCount)
                     throw new ArgumentException("盤面より長い正解の単語があります。");
             }
-            used = new bool[letters.Length];
+            useCounts = new int[letters.Length];
+            maxUses = new int[letters.Length];
+            for (int i = 0; i < maxUses.Length; i++) maxUses[i] = 1;
+            if (doubleUseCells != null)
+                foreach (int index in doubleUseCells)
+                {
+                    if (!IsPlayable(index))
+                        throw new ArgumentException("Double Use Cellsには文字のあるマスを設定してください。");
+                    maxUses[index] = 2;
+                }
             found = new bool[answers.Length];
         }
 
@@ -101,7 +111,10 @@ namespace WordCreation.SeekWords
         bool IsValid(int index) => index >= 0 && index < CellCount;
         public bool IsPlayable(int index) => IsValid(index) && !empty[index];
         public string LetterAt(int index) => letters[index];
-        public bool IsUsed(int index) => IsValid(index) && used[index];
+        // IsUsedは「使い切ったマス」。1回使用した2回マスは、まだ文字として選ぶ。
+        public bool IsUsed(int index) => IsPlayable(index) && useCounts[index] >= maxUses[index];
+        public bool IsDoubleUse(int index) => IsPlayable(index) && maxUses[index] == 2;
+        public int UseCountAt(int index) => IsPlayable(index) ? useCounts[index] : 0;
         public bool IsFound(int answerIndex) => found[answerIndex];
         public bool IsSelected(int index) => selection.Contains(index);
 
@@ -126,7 +139,7 @@ namespace WordCreation.SeekWords
         public bool Begin(int index)
         {
             selection.Clear(); route.Clear();
-            if (!IsPlayable(index) || used[index]) return false;
+            if (!IsPlayable(index) || IsUsed(index)) return false;
             selection.Add(index); route.Add(index);
             return true;
         }
@@ -142,7 +155,7 @@ namespace WordCreation.SeekWords
             int step = Direction(last, index);
             if (step == 0) return false;
             for (int next = last + step; next != index; next += step)
-                if (IsPlayable(next) && !used[next]) return false;
+                if (IsPlayable(next) && !IsUsed(next)) return false;
 
             // 不正な再訪だった場合は、途中までの移動も元へ戻す。
             int[] oldRoute = route.ToArray();
@@ -170,15 +183,15 @@ namespace WordCreation.SeekWords
             if (route.Count >= 2 && index == route[route.Count - 2])
             {
                 route.RemoveAt(route.Count - 1);
-                if (!used[last]) selection.RemoveAt(selection.Count - 1);
+                if (!IsUsed(last)) selection.RemoveAt(selection.Count - 1);
                 return true;
             }
             // 回答済みの暗いマスは直進のみ。曲がる起点にはできない。
-            if (used[last] && route.Count >= 2 &&
+            if (IsUsed(last) && route.Count >= 2 &&
                 Direction(route[route.Count - 2], last) != Direction(last, index)) return false;
-            if (!used[index] && selection.Contains(index)) return false;
+            if (!IsUsed(index) && selection.Contains(index)) return false;
             route.Add(index);
-            if (!used[index]) selection.Add(index);
+            if (!IsUsed(index)) selection.Add(index);
             return true;
         }
 
@@ -191,9 +204,9 @@ namespace WordCreation.SeekWords
                 if (found[i] || !string.Equals(word, answers[i], StringComparison.Ordinal)) continue;
                 int[] path = selection.ToArray();
                 int routeLength = route.Count;
-                while (routeLength > 0 && used[route[routeLength - 1]]) routeLength--;
+                while (routeLength > 0 && IsUsed(route[routeLength - 1])) routeLength--;
                 int[] completeRoute = route.GetRange(0, routeLength).ToArray();
-                foreach (int index in path) used[index] = true;
+                foreach (int index in path) useCounts[index]++;
                 found[i] = true;
                 foundWords.Add(new FoundWord(i, path, completeRoute));
                 answerIndex = i;
@@ -211,7 +224,7 @@ namespace WordCreation.SeekWords
             answerIndex = -1;
             if (foundWords.Count == 0) return false;
             FoundWord word = foundWords[foundWords.Count - 1];
-            foreach (int index in word.Cells) used[index] = false;
+            foreach (int index in word.Cells) useCounts[index]--;
             found[word.AnswerIndex] = false;
             foundWords.RemoveAt(foundWords.Count - 1);
             answerIndex = word.AnswerIndex;
@@ -221,7 +234,7 @@ namespace WordCreation.SeekWords
         public void Reset()
         {
             selection.Clear(); route.Clear(); foundWords.Clear();
-            Array.Clear(used, 0, used.Length);
+            Array.Clear(useCounts, 0, useCounts.Length);
             Array.Clear(found, 0, found.Length);
         }
     }

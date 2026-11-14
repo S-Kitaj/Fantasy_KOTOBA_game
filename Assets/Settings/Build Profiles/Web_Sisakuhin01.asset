@@ -32,6 +32,8 @@ MonoBehaviour:
     m_path: Assets/Scenes/stage2_sea.unity
   - m_enabled: 1
     m_path: Assets/Scenes/stage3_town.unity
+  - m_enabled: 1
+    m_path: Assets/Scenes/stage4_star.unity
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
