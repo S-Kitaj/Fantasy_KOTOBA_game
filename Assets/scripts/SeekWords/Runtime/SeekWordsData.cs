@@ -11,6 +11,15 @@ namespace WordCreation.SeekWords
         [TextArea(1, 3)] public string clue;
     }
 
+    [Serializable]
+    public sealed class SeekWordsDoubleUseCell
+    {
+        [Tooltip("上から何行目か。最上段は1です。")]
+        [Min(1)] public int row = 1;
+        [Tooltip("左から何列目か。左端は1です。. の空き位置も数えます。")]
+        [Min(1)] public int column = 1;
+    }
+
     [CreateAssetMenu(fileName = "SeekWordsData", menuName = "Word Puzzle/Seek Words Data")]
     public sealed class SeekWordsData : ScriptableObject
     {
@@ -26,6 +35,10 @@ namespace WordCreation.SeekWords
             new SeekWordsWord { answer = "なみ", clue = "海面のうねり" }
         };
 
+        [Header("Double Use Cells")]
+        [Tooltip("2つの正解単語で使用できるマス。Row/Columnは1から数えます。空のままなら従来どおりです。")]
+        public SeekWordsDoubleUseCell[] doubleUseCells = new SeekWordsDoubleUseCell[0];
+
         [Header("Illustration Hints")]
         [Tooltip("ヒントボタンを押すたびに、Element 0から順に1枚ずつ表示します。")]
         public Sprite[] hintIllustrations = new Sprite[0];
@@ -39,7 +52,23 @@ namespace WordCreation.SeekWords
                 if (words[i] == null) throw new ArgumentException("Wordsに空の要素があります。");
                 answers[i] = words[i].answer;
             }
-            return new SeekWordsState(rows, answers);
+            int[] doubleUseIndices = null;
+            if (doubleUseCells != null && doubleUseCells.Length > 0)
+            {
+                if (rows == null || rows.Length == 0)
+                    throw new ArgumentException("Rowsに盤面の行を設定してください。");
+                int columns = SeekWordsState.Elements(rows[0]).Length;
+                doubleUseIndices = new int[doubleUseCells.Length];
+                for (int i = 0; i < doubleUseCells.Length; i++)
+                {
+                    SeekWordsDoubleUseCell cell = doubleUseCells[i];
+                    if (cell == null || cell.row < 1 || cell.row > rows.Length
+                        || cell.column < 1 || cell.column > columns)
+                        throw new ArgumentException("Double Use CellsのRow/Columnは、盤面内の位置を1から数えて設定してください。");
+                    doubleUseIndices[i] = (cell.row - 1) * columns + cell.column - 1;
+                }
+            }
+            return new SeekWordsState(rows, answers, doubleUseIndices);
         }
     }
 }

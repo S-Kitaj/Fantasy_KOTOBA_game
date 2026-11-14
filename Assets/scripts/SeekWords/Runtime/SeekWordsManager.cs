@@ -27,7 +27,6 @@ namespace WordCreation.SeekWords
         public SeekWordsCell cellTemplate;
 
         [Header("Texts and Buttons")]
-        [Tooltip("文字パネル内の文字だけに適用します。ヒントや説明文のフォントは各TMP_Textで設定します。")]
         public TMP_FontAsset fontAsset;
         public TMP_Text selectedWordText;
         public TMP_Text cluesText;
@@ -73,7 +72,6 @@ namespace WordCreation.SeekWords
         public UnityEvent onBoardConfirmed = new UnityEvent();
 
         readonly List<SeekWordsCell> cells = new List<SeekWordsCell>();
-        readonly List<GameObject> generatedSlots = new List<GameObject>();
         SeekWordsState state;
         SeekWordsPathGraphic pathGraphic;
         bool dragging;
@@ -93,8 +91,7 @@ namespace WordCreation.SeekWords
         public Color FoundLineColor => usedColor;
         public Color SelectedLineColor => selectedColor;
         public float LineWidth => Mathf.Max(0.1f, lineWidth);
-        public RectTransform CellRect(int index) => index >= 0 && index < cells.Count && cells[index] != null
-            ? (RectTransform)cells[index].transform : null;
+        public RectTransform CellRect(int index) => index >= 0 && index < cells.Count ? (RectTransform)cells[index].transform : null;
 
         void Awake()
         {
@@ -139,10 +136,9 @@ namespace WordCreation.SeekWords
             // 前の盤面で作った世界は保持し、盤面の文字だけ入れ替える。
             state = next; activePuzzle = data; puzzle = data;
             confirmed = false; inputEnabled = true;
-            if (hintView != null) hintView.LoadHints(data.hintIllustrations, hintButton);
-            foreach (GameObject slot in generatedSlots)
-                if (slot != null) { slot.SetActive(false); Destroy(slot); }
-            generatedSlots.Clear();
+            if (hintView != null) hintView.LoadHints(data.hintIllustrations);
+            foreach (SeekWordsCell cell in cells)
+                if (cell != null) { cell.gameObject.SetActive(false); Destroy(cell.gameObject); }
             cells.Clear();
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = state.Columns;
@@ -152,26 +148,11 @@ namespace WordCreation.SeekWords
 
             for (int i = 0; i < state.CellCount; i++)
             {
-                if (!state.IsPlayable(i))
-                {
-                    // GridLayoutGroupに位置だけ確保させる。描画・クリック判定は持たない。
-                    var gap = new GameObject("Gap_" + i, typeof(RectTransform));
-                    gap.transform.SetParent(boardRoot, false);
-                    generatedSlots.Add(gap);
-                    cells.Add(null);
-                    continue;
-                }
                 SeekWordsCell cell = Instantiate(cellTemplate, boardRoot);
                 cell.name = "Cell_" + i;
                 cell.gameObject.SetActive(true);
                 cell.Setup(this, i, state.LetterAt(i));
-                if (fontAsset != null)
-                {
-                    TMP_Text letterText = cell.GetComponentInChildren<TMP_Text>(true);
-                    if (letterText != null) letterText.font = fontAsset;
-                }
                 cells.Add(cell);
-                generatedSlots.Add(cell.gameObject);
             }
             if (pathGraphic == null)
             {
@@ -186,6 +167,8 @@ namespace WordCreation.SeekWords
                 pathGraphic.Configure(this);
             }
             pathGraphic.transform.SetAsFirstSibling();
+            if (fontAsset != null)
+                foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>(true)) text.font = fontAsset;
             Canvas.ForceUpdateCanvases();
             LayoutRebuilder.ForceRebuildLayoutImmediate(boardRoot);
             ShowFeedback("言葉を探そう");
