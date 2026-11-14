@@ -13,25 +13,26 @@ MonoBehaviour:
   m_Name: 4-2-1
   m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SeekWords.SeekWordsData
   rows:
-  - "\u3075.\u304B\u3070.\u3083"
-  - "\u306F\u3084.\u307E.."
-  - "\u3046\u3057\u3089\u3054\u3084\u3057"
+  - ".\u3057\u308F.\u304C"
+  - "\u3066\u3093\u3060\u3044\u305B"
+  - "\u307E\u3082\u3093\u3056\u306E"
+  - "\u3042\u3088\u3046\u3058\u3085"
   words:
-  - answer: "\u306F\u3084\u3057"
+  - answer: "\u3066\u3093\u3082\u3093\u3060\u3044"
     clue: 
-  - answer: "\u3057\u3089\u304B\u3070"
+  - answer: "\u3057\u3093\u3088\u3046\u3058\u3085"
     clue: 
-  - answer: "\u3075\u3046\u3057\u3083"
+  - answer: "\u3042\u307E\u306E\u304C\u308F"
     clue: 
-  - answer: "\u3084\u307E\u3054\u3084"
+  - answer: "\u305B\u3044\u3056"
     clue: 
   doubleUseCells:
   - row: 2
     column: 2
-  - row: 3
-    column: 2
+  - row: 2
+    column: 4
   hintIllustrations:
-  - {fileID: 21300000, guid: ec82ede0f6a05451ba01cf81564f9892, type: 3}
-  - {fileID: 21300000, guid: f4be70f57c7a44799ac8ab1628fb858c, type: 3}
-  - {fileID: 21300000, guid: 038f6937a3eb841a7932ab57e465a8a0, type: 3}
-  - {fileID: 21300000, guid: 8a3e7dc4b087b4110922499080275c0c, type: 3}
+  - {fileID: 21300000, guid: dcfd7b6696a234591aa8b85279d1d0a3, type: 3}
+  - {fileID: 21300000, guid: f7bc2352674694acc96108782591c983, type: 3}
+  - {fileID: 21300000, guid: b786cb2f06fe547dd8ef3ffcd48a47ff, type: 3}
+  - {fileID: 21300000, guid: d1e4dd8beba72475d8212f02dc3402f0, type: 3}
