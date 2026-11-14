@@ -1622,20 +1622,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SeekWords.SeekWordsSpriteAnimator
   targetImage: {fileID: 1139375756}
   frames:
-  - {fileID: 21300000, guid: f27a4aff7613d4f778afc7d1339971e1, type: 3}
-  - {fileID: 21300000, guid: c536e5624caea451abad97da449c8040, type: 3}
-  - {fileID: 21300000, guid: 9ca86e9e5f6d84a0bbd51cb6fdd73a7f, type: 3}
-  - {fileID: 21300000, guid: 9ca86e9e5f6d84a0bbd51cb6fdd73a7f, type: 3}
-  - {fileID: 21300000, guid: 9ca86e9e5f6d84a0bbd51cb6fdd73a7f, type: 3}
-  - {fileID: 21300000, guid: 9ca86e9e5f6d84a0bbd51cb6fdd73a7f, type: 3}
-  - {fileID: 21300000, guid: 9ca86e9e5f6d84a0bbd51cb6fdd73a7f, type: 3}
-  - {fileID: 21300000, guid: 9ca86e9e5f6d84a0bbd51cb6fdd73a7f, type: 3}
-  - {fileID: 21300000, guid: c536e5624caea451abad97da449c8040, type: 3}
-  - {fileID: 21300000, guid: f27a4aff7613d4f778afc7d1339971e1, type: 3}
-  - {fileID: 21300000, guid: bbccfe16336b64b1eb396e679e129b44, type: 3}
-  - {fileID: 21300000, guid: bbccfe16336b64b1eb396e679e129b44, type: 3}
-  - {fileID: 21300000, guid: bbccfe16336b64b1eb396e679e129b44, type: 3}
-  - {fileID: 21300000, guid: bbccfe16336b64b1eb396e679e129b44, type: 3}
+  - {fileID: 21300000, guid: b0558a0529fa240d8895598add9c6c50, type: 3}
+  - {fileID: 21300000, guid: e4780067d15114cef89836b7e882b0dd, type: 3}
+  - {fileID: 21300000, guid: fc491768717504b3999570104475c6ae, type: 3}
+  - {fileID: 21300000, guid: fc491768717504b3999570104475c6ae, type: 3}
+  - {fileID: 21300000, guid: fc491768717504b3999570104475c6ae, type: 3}
+  - {fileID: 21300000, guid: fc491768717504b3999570104475c6ae, type: 3}
+  - {fileID: 21300000, guid: fc491768717504b3999570104475c6ae, type: 3}
+  - {fileID: 21300000, guid: fc491768717504b3999570104475c6ae, type: 3}
+  - {fileID: 21300000, guid: e4780067d15114cef89836b7e882b0dd, type: 3}
+  - {fileID: 21300000, guid: b0558a0529fa240d8895598add9c6c50, type: 3}
+  - {fileID: 21300000, guid: e9744c9e9a28d4021855bfd0a9f54c8d, type: 3}
+  - {fileID: 21300000, guid: e9744c9e9a28d4021855bfd0a9f54c8d, type: 3}
+  - {fileID: 21300000, guid: e9744c9e9a28d4021855bfd0a9f54c8d, type: 3}
+  - {fileID: 21300000, guid: e9744c9e9a28d4021855bfd0a9f54c8d, type: 3}
   frameInterval: 0.15
   loop: 1
 --- !u!114 &1139375754

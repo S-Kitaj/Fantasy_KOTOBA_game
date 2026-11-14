@@ -2254,7 +2254,7 @@ MonoBehaviour:
   right: {fileID: 0}
   nodeId: 4
   stageSceneName: stage4_star
-  stageDisplayName: stage4_StarObservatory
+  stageDisplayName: 'stage4: StarObservatory'
   requiredNodes:
   - {fileID: 565676325}
 --- !u!114 &1377747431
@@ -3402,8 +3402,8 @@ MonoBehaviour:
   left: {fileID: 0}
   right: {fileID: 0}
   nodeId: 5
-  stageSceneName: stage5_Church
-  stageDisplayName: stage5_Church
+  stageSceneName: stage5_church
+  stageDisplayName: 'stage5: Church'
   requiredNodes:
   - {fileID: 1377747430}
 --- !u!114 &1957809430
