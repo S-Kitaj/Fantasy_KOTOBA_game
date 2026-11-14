@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cad47af17ec74f73897a497fa6aaf92, type: 3}
+  m_Name: island-1 2
+  m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SeekWords.SeekWordsData
+  rows:
+  - "..\u304F."
+  - "\u3088\u3042\u3058\u3051"
+  - "\u304B\u308B\u3089\u3044"
+  words:
+  - answer: "\u304F\u3058\u3089"
+    clue: 
+  - answer: "\u3044\u308B\u304B"
+    clue: 
+  - answer: "\u3088\u3042\u3051"
+    clue: 
+  hintIllustrations:
+  - {fileID: 21300000, guid: e9e43490d3b944ecb86b44a3019e3a31, type: 3}
+  - {fileID: 21300000, guid: 27f4ae3f4580468c9cb9c19e309ed454, type: 3}
+  - {fileID: 21300000, guid: 53e99fd1bc984685a660407e5c6dd9ac, type: 3}
