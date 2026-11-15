@@ -3741,9 +3741,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3872334823130487811, guid: 6f3c054c0ae614ddf9b609ed606e2a05, type: 3}
+      propertyPath: advanceAudioSource
+      value: 
+      objectReference: {fileID: 1465845782}
+    - target: {fileID: 3872334823130487811, guid: 6f3c054c0ae614ddf9b609ed606e2a05, type: 3}
+      propertyPath: buttonAdvanceSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b072b875ca0ef47aeb986b83b27d0a53, type: 3}
+    - target: {fileID: 3872334823130487811, guid: 6f3c054c0ae614ddf9b609ed606e2a05, type: 3}
       propertyPath: puzzles.Array.size
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 3872334823130487811, guid: 6f3c054c0ae614ddf9b609ed606e2a05, type: 3}
+      propertyPath: automaticAdvanceSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 71fbae61e41ea4db1bf8c99de0bad168, type: 3}
     - target: {fileID: 3872334823130487811, guid: 6f3c054c0ae614ddf9b609ed606e2a05, type: 3}
       propertyPath: 'puzzles.Array.data[0]'
       value: 
@@ -8029,6 +8041,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+
+    - target: {fileID: 2728504261128199580, guid: 7d9bf7db6c82e4738bf6fb0c7668f34d, type: 3}
+      propertyPath: m_Volume
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4871624053548758967, guid: 7d9bf7db6c82e4738bf6fb0c7668f34d, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 33e3e99a66ece4bbdaaca4f0baf5b112, type: 3}
+
     - target: {fileID: 8842931692240926666, guid: 7d9bf7db6c82e4738bf6fb0c7668f34d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

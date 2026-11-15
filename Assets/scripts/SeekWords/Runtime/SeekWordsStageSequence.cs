@@ -23,11 +23,30 @@ namespace WordCreation.SeekWords
         [Min(0)] public float nextPuzzleDelay = 0.8f;
         [Tooltip("各盤面から次に進む瞬間の演出。Puzzlesと同じ順番・要素数で設定します。画像の切り替えなどに使います。")]
         public UnityEvent[] onPuzzleAdvanced = new UnityEvent[0];
+        [Tooltip("Buttonの盤面で「次へ」の矢印を表示するときに隠すパズルパネルのCanvasGroup。次の盤面を読み込むと元に戻します。完成画像と矢印はこのパネルの外に置いてください。")]
+        public CanvasGroup puzzlePanel;
+        [Header("Stage Start Tutorial")]
+        [Tooltip("ステージ開始直後に表示するCell Highlighterを登録します。最初の盤面生成後に、枠・説明文・背景をまとめて起動します。使わないステージでは空のままで構いません。")]
+        public SeekWordsCellHighlighter[] stageStartHighlights = new SeekWordsCellHighlighter[0];
+        [Header("Stage Completion")]
         [Tooltip("Puzzles の最後の盤面を解いた後に呼ばれます。クリア画面を接続してください。")]
         public UnityEvent onStageCompleted = new UnityEvent();
+
+        [Header("Advance Sounds")]
+        [Tooltip("切り替え音の再生先。空なら Manager の Audio Source を使います。")]
+        public AudioSource advanceAudioSource;
+        [Tooltip("Automatic の盤面から次に進む瞬間の音。空なら鳴りません。")]
+        public AudioClip automaticAdvanceSound;
+        [Tooltip("Button の盤面で「次へ」を押して進む瞬間の音。空なら鳴りません。")]
+        public AudioClip buttonAdvanceSound;
+
         int currentIndex;
         bool running;
         Coroutine advanceRoutine;
+        CanvasGroup hiddenPuzzlePanel;
+        float savedPanelAlpha;
+        bool savedPanelInteractable;
+        bool savedPanelBlocksRaycasts;
         readonly List<Button> boundButtons = new List<Button>();
 
         bool HasCustomButtons => advanceButtons != null && advanceButtons.Length > 0;
@@ -40,7 +59,8 @@ namespace WordCreation.SeekWords
                 if (tutorialGuide == null) tutorialGuide = manager.GetComponent<SeekWordsTutorialGuide>();
                 manager.onBoardConfirmed.AddListener(Advance);
                 manager.onBoardSolved.AddListener(OnBoardSolved);
-                manager.onBoardUnsolved.AddListener(CancelAdvance);
+                manager.onBoardUnsolved.AddListener(OnBoardUnsolved);
+                manager.PuzzleLoaded += OnPuzzleLoaded;
             }
         }
 
@@ -48,6 +68,7 @@ namespace WordCreation.SeekWords
 
         public void BeginStage()
         {
+            HideStageStartHighlights();
             CancelAdvance();
             running = false;
             if (manager == null || puzzles == null || puzzles.Length == 0)
@@ -79,7 +100,23 @@ namespace WordCreation.SeekWords
             BindAdvanceButtons();
             HideAdvanceButtons();
             currentIndex = 0; running = true;
+            SeekWordsState previousState = manager.State;
             manager.LoadPuzzle(puzzles[currentIndex]);
+            // 読み込みに失敗した場合、前回の盤面にチュートリアルを表示しない。
+            if (manager.State == null || manager.State == previousState
+                || manager.ActivePuzzle != puzzles[currentIndex])
+            { running = false; return; }
+            // 全マス生成・レイアウト確定・既存Guideの開始処理が終わった直後に起動する。
+            if (stageStartHighlights != null)
+                foreach (SeekWordsCellHighlighter highlight in stageStartHighlights)
+                    if (highlight != null) highlight.ShowForStage(manager);
+        }
+
+        void HideStageStartHighlights()
+        {
+            if (stageStartHighlights == null) return;
+            foreach (SeekWordsCellHighlighter highlight in stageStartHighlights)
+                if (highlight != null) highlight.ForceHideHighlight();
         }
 
         void BindAdvanceButtons()
@@ -116,19 +153,16 @@ namespace WordCreation.SeekWords
             }
         }
 
-        void ShowCurrentAdvanceButton()
-        {
-            if (!HasCustomButtons || currentIndex < 0 || currentIndex >= advanceButtons.Length) return;
-            HideAdvanceButtons();
-            Button button = advanceButtons[currentIndex];
-            if (button == null) return;
-            button.gameObject.SetActive(true);
-            button.interactable = true;
-        }
-
         void Advance()
         {
             if (!running) return;
+            AudioClip sound = ModeFor(currentIndex) == SeekWordsAdvanceMode.Automatic
+                ? automaticAdvanceSound : buttonAdvanceSound;
+            AudioSource source = advanceAudioSource != null ? advanceAudioSource : manager.audioSource;
+            if (sound != null && source != null)
+                source.PlayOneShot(sound);
+
+            HideStageStartHighlights();
             HideAdvanceButtons();
             if (onPuzzleAdvanced != null && onPuzzleAdvanced.Length == puzzles.Length)
                 onPuzzleAdvanced[currentIndex]?.Invoke();
@@ -141,12 +175,12 @@ namespace WordCreation.SeekWords
         {
             if (!running || advanceRoutine != null) return;
 
-            // チュートリアルはヒント練習などを終えてからGuide自身がConfirmBoardする。
+            // チュートリアルでは案内が終わった時点でGuideが矢印を出すか、自動で進める。
             if (tutorialGuide != null && tutorialGuide.isActiveAndEnabled
                 && tutorialGuide.HasTutorialFor(manager.ActivePuzzle)) return;
             if (ModeFor(currentIndex) == SeekWordsAdvanceMode.Button)
             {
-                ShowCurrentAdvanceButton();
+                ShowAdvanceButtonForCurrentPuzzle(manager.ActivePuzzle);
                 return;
             }
 
@@ -170,13 +204,53 @@ namespace WordCreation.SeekWords
                 && ModeFor(currentIndex) == SeekWordsAdvanceMode.Button;
         }
 
-        // Tutorial Guideの指示が終わったときに呼ぶ。
+        // 通常の盤面もチュートリアルも、矢印の表示とパネルの非表示を同時に行う。
         public void ShowAdvanceButtonForCurrentPuzzle(SeekWordsData board)
         {
             if (!ShouldWaitForButton(board) || manager.State == null || !manager.State.IsComplete) return;
-            if (HasCustomButtons) ShowCurrentAdvanceButton();
-            else if (manager.continueButton != null)
-                manager.continueButton.gameObject.SetActive(true);
+            Button arrow = HasCustomButtons ? advanceButtons[currentIndex] : manager.continueButton;
+            if (arrow == null) return;
+            if (HasCustomButtons)
+            {
+                HideAdvanceButtons();
+                arrow.interactable = true;
+            }
+            arrow.gameObject.SetActive(true);
+            if (arrow.gameObject.activeInHierarchy) HidePuzzlePanelForPreview(arrow);
+        }
+
+        void HidePuzzlePanelForPreview(Button arrow)
+        {
+            if (puzzlePanel == null || hiddenPuzzlePanel != null) return;
+            if (arrow.transform.IsChildOf(puzzlePanel.transform))
+            {
+                Debug.LogWarning("次へボタンを Puzzle Panel の外に移動してください。ボタンを押せるように、今回はパネルを表示したままにします。", this);
+                return;
+            }
+            hiddenPuzzlePanel = puzzlePanel;
+            savedPanelAlpha = puzzlePanel.alpha;
+            savedPanelInteractable = puzzlePanel.interactable;
+            savedPanelBlocksRaycasts = puzzlePanel.blocksRaycasts;
+            puzzlePanel.alpha = 0f;
+            puzzlePanel.interactable = false;
+            puzzlePanel.blocksRaycasts = false;
+        }
+
+        void RestorePuzzlePanel()
+        {
+            if (hiddenPuzzlePanel == null) return;
+            hiddenPuzzlePanel.alpha = savedPanelAlpha;
+            hiddenPuzzlePanel.interactable = savedPanelInteractable;
+            hiddenPuzzlePanel.blocksRaycasts = savedPanelBlocksRaycasts;
+            hiddenPuzzlePanel = null;
+        }
+
+        void OnPuzzleLoaded(SeekWordsData board) => RestorePuzzlePanel();
+
+        void OnBoardUnsolved()
+        {
+            CancelAdvance();
+            RestorePuzzlePanel();
         }
 
         IEnumerator AdvanceAfterDelay(int boardIndex, SeekWordsData board)
@@ -203,6 +277,7 @@ namespace WordCreation.SeekWords
         {
             if (!running) return;
             running = false;
+            HideStageStartHighlights();
             HideAdvanceButtons();
             manager.SetInputEnabled(false);
             // SetInputEnabled 内の Refresh はクリア済みボタンを再表示するため、完了時に隠す。
@@ -213,13 +288,16 @@ namespace WordCreation.SeekWords
 
         void OnDestroy()
         {
+            HideStageStartHighlights();
             CancelAdvance();
+            RestorePuzzlePanel();
             if (manager == null) return;
             foreach (Button button in boundButtons)
                 if (button != null) button.onClick.RemoveListener(manager.ConfirmBoard);
             manager.onBoardConfirmed.RemoveListener(Advance);
             manager.onBoardSolved.RemoveListener(OnBoardSolved);
-            manager.onBoardUnsolved.RemoveListener(CancelAdvance);
+            manager.onBoardUnsolved.RemoveListener(OnBoardUnsolved);
+            manager.PuzzleLoaded -= OnPuzzleLoaded;
         }
     }
 }
