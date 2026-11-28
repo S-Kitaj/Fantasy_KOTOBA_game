@@ -185,44 +185,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!114 &210761144 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1968976216281999876, guid: e108bb4408c2d4d6a8f339db9920ec72, type: 3}
-  m_PrefabInstance: {fileID: 3752180845846785044}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &348948754 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4765535050830899392, guid: e108bb4408c2d4d6a8f339db9920ec72, type: 3}
-  m_PrefabInstance: {fileID: 3752180845846785044}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!1 &527560952 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6208368446823910642, guid: e108bb4408c2d4d6a8f339db9920ec72, type: 3}
-  m_PrefabInstance: {fileID: 3752180845846785044}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &789442655 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5443480345666679483, guid: e108bb4408c2d4d6a8f339db9920ec72, type: 3}
-  m_PrefabInstance: {fileID: 3752180845846785044}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &867587602 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7481141250189320007, guid: e108bb4408c2d4d6a8f339db9920ec72, type: 3}
@@ -485,17 +447,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &1599825987 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4208881084400314588, guid: e108bb4408c2d4d6a8f339db9920ec72, type: 3}
-  m_PrefabInstance: {fileID: 3752180845846785044}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1658711181
 GameObject:
   m_ObjectHideFlags: 0
@@ -574,17 +525,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1944096333 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2277829235885891980, guid: e108bb4408c2d4d6a8f339db9920ec72, type: 3}
-  m_PrefabInstance: {fileID: 3752180845846785044}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &2060399115
 GameObject:
   m_ObjectHideFlags: 0
@@ -950,15 +890,15 @@ PrefabInstance:
     - target: {fileID: 9036871218099437147, guid: 6d0886982f6384e2982434ed77b73e66, type: 3}
       propertyPath: resultPanel
       value: 
-      objectReference: {fileID: 527560952}
+      objectReference: {fileID: 0}
     - target: {fileID: 9036871218099437147, guid: 6d0886982f6384e2982434ed77b73e66, type: 3}
       propertyPath: targetImage
       value: 
-      objectReference: {fileID: 789442655}
+      objectReference: {fileID: 0}
     - target: {fileID: 9036871218099437147, guid: 6d0886982f6384e2982434ed77b73e66, type: 3}
       propertyPath: feedbackText
       value: 
-      objectReference: {fileID: 210761144}
+      objectReference: {fileID: 0}
     - target: {fileID: 9036871218099437147, guid: 6d0886982f6384e2982434ed77b73e66, type: 3}
       propertyPath: afterPuzzleText
       value: 
@@ -966,7 +906,7 @@ PrefabInstance:
     - target: {fileID: 9036871218099437147, guid: 6d0886982f6384e2982434ed77b73e66, type: 3}
       propertyPath: backgroundImage
       value: 
-      objectReference: {fileID: 1599825987}
+      objectReference: {fileID: 0}
     - target: {fileID: 9036871218099437147, guid: 6d0886982f6384e2982434ed77b73e66, type: 3}
       propertyPath: instructionText
       value: 
@@ -974,11 +914,11 @@ PrefabInstance:
     - target: {fileID: 9036871218099437147, guid: 6d0886982f6384e2982434ed77b73e66, type: 3}
       propertyPath: speakerNameText
       value: 
-      objectReference: {fileID: 348948754}
+      objectReference: {fileID: 0}
     - target: {fileID: 9036871218099437147, guid: 6d0886982f6384e2982434ed77b73e66, type: 3}
       propertyPath: trueFeelingText
       value: 
-      objectReference: {fileID: 1944096333}
+      objectReference: {fileID: 0}
     - target: {fileID: 9036871218099437147, guid: 6d0886982f6384e2982434ed77b73e66, type: 3}
       propertyPath: beforePuzzleText
       value: 

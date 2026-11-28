@@ -24,7 +24,8 @@ MonoBehaviour:
     clue: 
   - answer: "\u3071\u3093\u3084"
     clue: 
+  doubleUseCells: []
   hintIllustrations:
   - {fileID: 21300000, guid: f5012bee1dbd44fa58f679d8af88d5eb, type: 3}
-  - {fileID: 21300000, guid: 430463e9bf61049878476cbf727dda8a, type: 3}
   - {fileID: 21300000, guid: e64ca0ea105b1483f98ce3f63e4f6c6e, type: 3}
+  - {fileID: 21300000, guid: 430463e9bf61049878476cbf727dda8a, type: 3}

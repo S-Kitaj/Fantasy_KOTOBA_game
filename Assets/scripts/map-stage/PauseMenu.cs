@@ -3,15 +3,29 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using WordCreation.SeekWords;
 
-// ステージ中に Esc キーか画面の隅のボタンで開くメニュー。「つづける／マップにもどる／タイトルへ／全画面」を出す。
-// スマホには Esc キーが無いので、ステージから抜ける手段はこのボタンになる。
+// マップとステージの右上にメニューを出す。ステージで「次へ」が見えている間は矢印に場所を譲る。
 // Assets/Resources/PauseMenu.prefab に置いておくと、シーンを開いた時に自動で出てくる。
-// 各ステージのシーンに置く必要はない。Prefab は Tools > ポーズメニューを作る で作れる。
+// Prefab は Tools > メニューと横向き案内を作る で作れる。
 public class PauseMenu : MonoBehaviour
 {
     // Assets/Resources からの場所。拡張子は付けない。
     private const string PrefabPath = "PauseMenu";
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    private static extern int SeekWords_CanEnterFullscreen();
+#endif
+
+    private static bool CanEnterFullscreen()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        return SeekWords_CanEnterFullscreen() != 0;
+#else
+        return true;
+#endif
+    }
 
     [Header("References")]
     [Tooltip("メニュー本体です。閉じている間は非表示にします。")]
@@ -27,17 +41,21 @@ public class PauseMenu : MonoBehaviour
     [Header("Scenes")]
     [SerializeField] private string mapSceneName = "Map";
     [SerializeField] private string titleSceneName = "Title";
-    [Tooltip("このメニューを出さないシーンです。")]
-    [SerializeField] private string[] excludedScenes = { "Title", "Map" };
+    [Tooltip("このメニューを出さないシーンです。Map Scene Name で指定したマップには常に表示します。")]
+    [SerializeField] private string[] excludedScenes = { "Title" };
 
     [Header("Behaviour")]
     [Tooltip("メニューを開いている間、ゲームの時間を止めます。")]
     [SerializeField] private bool stopTimeWhileOpen = true;
-    [Tooltip("Esc キーでも開け閉めできるようにします。")]
+    [Tooltip("Esc キーでメニューを開閉します。マップではステージ選択の Esc 操作を優先し、右上のボタンからメニューを開きます。")]
     [SerializeField] private bool useEscapeKey = true;
 
     private bool isOpen;
     private bool isLoading;
+    private bool isMapScene;
+    private MapMover mapMover;
+    private bool suspendedMapInput;
+    private SeekWordsStageSequence[] stageSequences;
 
     public bool IsOpen => isOpen;
 
@@ -89,6 +107,12 @@ public class PauseMenu : MonoBehaviour
             return;
         }
 
+        isMapScene = gameObject.scene.name == mapSceneName;
+        if (isMapScene)
+            mapMover = FindFirstObjectByType<MapMover>(FindObjectsInactive.Include);
+        else
+            stageSequences = FindObjectsByType<SeekWordsStageSequence>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
         resumeButton.onClick.AddListener(Close);
         mapButton.onClick.AddListener(GoToMap);
         titleButton.onClick.AddListener(GoToTitle);
@@ -98,7 +122,7 @@ public class PauseMenu : MonoBehaviour
 
         if (fullscreenButton != null)
         {
-            if (WebBrowserInfo.CanFullscreen)
+            if (CanEnterFullscreen())
                 fullscreenButton.onClick.AddListener(ToggleFullscreen);
             else
                 fullscreenButton.gameObject.SetActive(false);
@@ -109,6 +133,7 @@ public class PauseMenu : MonoBehaviour
 
     private void OnDestroy()
     {
+        RestoreMapInput();
         if (resumeButton != null) resumeButton.onClick.RemoveListener(Close);
         if (mapButton != null) mapButton.onClick.RemoveListener(GoToMap);
         if (titleButton != null) titleButton.onClick.RemoveListener(GoToTitle);
@@ -129,9 +154,56 @@ public class PauseMenu : MonoBehaviour
         {
             if (isOpen)
                 Close();
-            else
+            // マップでは Esc がステージ選択を閉じるので、右上のボタンから開く。
+            else if (!isMapScene || openButton == null)
                 Open();
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (isOpen) return;
+
+        // Esc や Enter で閉じたフレームのキーを、背後のマップにも渡さない。
+        RestoreMapInput();
+        RefreshOpenButton();
+    }
+
+    private void RestoreMapInput()
+    {
+        if (!suspendedMapInput) return;
+        if (mapMover != null) mapMover.enabled = true;
+        suspendedMapInput = false;
+    }
+
+    private void RefreshOpenButton()
+    {
+        if (openButton == null) return;
+        bool visible = !isOpen && !IsAdvanceButtonVisible();
+        if (openButton.gameObject.activeSelf != visible)
+            openButton.gameObject.SetActive(visible);
+    }
+
+    private bool IsAdvanceButtonVisible()
+    {
+        if (stageSequences == null) return false;
+        foreach (SeekWordsStageSequence sequence in stageSequences)
+        {
+            if (sequence == null || sequence.gameObject.scene != gameObject.scene) continue;
+
+            Button[] arrows = sequence.advanceButtons;
+            if (arrows != null && arrows.Length > 0)
+            {
+                foreach (Button arrow in arrows)
+                    if (arrow != null && arrow.gameObject.activeInHierarchy) return true;
+            }
+            else if (sequence.manager != null)
+            {
+                Button arrow = sequence.manager.continueButton;
+                if (arrow != null && arrow.gameObject.activeInHierarchy) return true;
+            }
+        }
+        return false;
     }
 
     // Open Button の On Click からも呼べる。
@@ -155,7 +227,8 @@ public class PauseMenu : MonoBehaviour
     // 「マップにもどる」。クリアの記録は変わらない。
     public void GoToMap()
     {
-        LoadScene(mapSceneName);
+        if (isMapScene) Close();
+        else LoadScene(mapSceneName);
     }
 
     // 「タイトルへ」。
@@ -179,8 +252,12 @@ public class PauseMenu : MonoBehaviour
         isOpen = open;
         menuPanel.SetActive(open);
 
-        if (openButton != null)
-            openButton.gameObject.SetActive(!open);
+        if (open && mapMover != null && mapMover.enabled)
+        {
+            mapMover.enabled = false;
+            suspendedMapInput = true;
+        }
+        RefreshOpenButton();
 
         if (stopTimeWhileOpen)
             Time.timeScale = open ? 0f : 1f;
@@ -220,7 +297,8 @@ public class PauseMenu : MonoBehaviour
 
     private bool IsExcluded(string sceneName)
     {
-        if (excludedScenes == null)
+        // 古い Prefab の Excluded Scenes に Map が保存されていても表示する。
+        if (sceneName == mapSceneName || excludedScenes == null)
             return false;
 
         foreach (string excluded in excludedScenes)

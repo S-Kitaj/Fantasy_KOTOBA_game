@@ -7,9 +7,42 @@ public static class GameProgress
 {
     private const string ClearedNodesKey = "Progress_ClearedNodes";
     private const string LastNodeKey = "Progress_LastNode";
+    private const string ShownUnlocksKey = "Progress_ShownMapUnlocks";
     private const int NoNode = -1;
 
     private static HashSet<int> clearedNodes;
+    private static HashSet<int> shownUnlocks;
+
+    private static HashSet<int> ShownUnlocks
+    {
+        get
+        {
+            if (shownUnlocks == null)
+            {
+                shownUnlocks = new HashSet<int>();
+                foreach (string part in PlayerPrefs.GetString(ShownUnlocksKey, string.Empty).Split(','))
+                {
+                    if (int.TryParse(part, out int id)) shownUnlocks.Add(id);
+                }
+            }
+            return shownUnlocks;
+        }
+    }
+
+    public static bool HasShownMapUnlock(int nodeId)
+    {
+        return ShownUnlocks.Contains(nodeId);
+    }
+
+    // 雲が晴れ終わった時だけ保存する。途中で終了した場合は次回もう一度再生する。
+    public static void MarkMapUnlockShown(int nodeId)
+    {
+        if (nodeId < 0 || !ShownUnlocks.Add(nodeId)) return;
+        List<int> sorted = new List<int>(ShownUnlocks);
+        sorted.Sort();
+        PlayerPrefs.SetString(ShownUnlocksKey, string.Join(",", sorted));
+        PlayerPrefs.Save();
+    }
 
     private static HashSet<int> ClearedNodes
     {
@@ -68,8 +101,10 @@ public static class GameProgress
     public static void ResetAll()
     {
         ClearedNodes.Clear();
+        ShownUnlocks.Clear();
         PlayerPrefs.DeleteKey(ClearedNodesKey);
         PlayerPrefs.DeleteKey(LastNodeKey);
+        PlayerPrefs.DeleteKey(ShownUnlocksKey);
         PlayerPrefs.Save();
     }
 

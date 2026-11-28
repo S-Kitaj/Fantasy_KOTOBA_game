@@ -1,0 +1,1092 @@
+fileFormatVersion: 2
+guid: d8d4a8c92b88349428b5e7c468d50c1e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -456391733048243274
+    second: stage5-3-stend_0
+  - first:
+      213: -6938952384965436755
+    second: stage5-3-stend_1
+  - first:
+      213: -2977097079578567368
+    second: stage5-3-stend_2
+  - first:
+      213: -6000282139550825809
+    second: stage5-3-stend_3
+  - first:
+      213: -841954062110097476
+    second: stage5-3-stend_4
+  - first:
+      213: -5521446538013747248
+    second: stage5-3-stend_5
+  - first:
+      213: 7884869773934150934
+    second: stage5-3-stend_6
+  - first:
+      213: -7770992156806646662
+    second: stage5-3-stend_7
+  - first:
+      213: 3360496156207551811
+    second: stage5-3-stend_8
+  - first:
+      213: 3109102241407543941
+    second: stage5-3-stend_9
+  - first:
+      213: -7407525693822389864
+    second: stage5-3-stend_10
+  - first:
+      213: -5000689311156832580
+    second: stage5-3-stend_11
+  - first:
+      213: -2793044563850207967
+    second: stage5-3-stend_12
+  - first:
+      213: -4106585024131753163
+    second: stage5-3-stend_13
+  - first:
+      213: 5558506023508647821
+    second: stage5-3-stend_14
+  - first:
+      213: -5629856519424383375
+    second: stage5-3-stend_15
+  - first:
+      213: 7046317898945797034
+    second: stage5-3-stend_16
+  - first:
+      213: 3414768931514178205
+    second: stage5-3-stend_17
+  - first:
+      213: 4631588123110532689
+    second: stage5-3-stend_18
+  - first:
+      213: 1877458404719461940
+    second: stage5-3-stend_19
+  - first:
+      213: -803676820230483814
+    second: stage5-3-stend_20
+  - first:
+      213: 4767338954671752470
+    second: stage5-3-stend_21
+  - first:
+      213: 2822999585151393876
+    second: stage5-3-stend_22
+  - first:
+      213: -4810402597039926826
+    second: stage5-3-stend_23
+  - first:
+      213: -2161868620470953227
+    second: stage5-3-stend_24
+  - first:
+      213: 5915424512816960985
+    second: stage5-3-stend_25
+  - first:
+      213: 4341545695621525758
+    second: stage5-3-stend_26
+  - first:
+      213: 687410375900197192
+    second: stage5-3-stend_27
+  - first:
+      213: -3260882642952148776
+    second: stage5-3-stend_28
+  - first:
+      213: 6125667455497858047
+    second: stage5-3-stend_29
+  - first:
+      213: 6654106826163596567
+    second: stage5-3-stend_30
+  - first:
+      213: -9215486035117592217
+    second: stage5-3-stend_31
+  - first:
+      213: 7036474560662235809
+    second: stage5-3-stend_32
+  - first:
+      213: -2023700243331919643
+    second: stage5-3-stend_33
+  - first:
+      213: -257760087789859734
+    second: stage5-3-stend_34
+  - first:
+      213: -919210583340115013
+    second: stage5-3-stend_35
+  - first:
+      213: 2904631229119373928
+    second: stage5-3-stend_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: stage5-3-stend_0
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 135
+        width: 143
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb0c3903229aa9f0800000000000000
+      internalID: -456391733048243274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_1
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 44
+        width: 33
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daa19cce193e3bf90800000000000000
+      internalID: -6938952384965436755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_2
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 53
+        width: 36
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83dddddbaf93fa6d0800000000000000
+      internalID: -2977097079578567368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_3
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 54
+        width: 76
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2c3f75f27babca0800000000000000
+      internalID: -6000282139550825809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_4
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 45
+        width: 34
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbffabacd37c054f0800000000000000
+      internalID: -841954062110097476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_5
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 54
+        width: 15
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d75167a0a1ef53b0800000000000000
+      internalID: -5521446538013747248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_6
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 54
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6154f87984fac6d60800000000000000
+      internalID: 7884869773934150934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_7
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 45
+        width: 36
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a74713d4ec3e72490800000000000000
+      internalID: -7770992156806646662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_8
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 54
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34511db0371e2ae20800000000000000
+      internalID: 3360496156207551811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_9
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 45
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58aa77d0400c52b20800000000000000
+      internalID: 3109102241407543941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_10
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 25
+        width: 34
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8913323d0ae233990800000000000000
+      internalID: -7407525693822389864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_11
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 36
+        width: 27
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb67768f09bf99ab0800000000000000
+      internalID: -5000689311156832580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_12
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 35
+        width: 41
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d5fd174cc1d39d0800000000000000
+      internalID: -2793044563850207967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_13
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 26
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b10bc9daa7207c0800000000000000
+      internalID: -4106585024131753163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_14
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 26
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f1a1537c7c32d40800000000000000
+      internalID: 5558506023508647821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_15
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 35
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 176ea47e25bbed1b0800000000000000
+      internalID: -5629856519424383375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_16
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 26
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab142dcbcc89c160800000000000000
+      internalID: 7046317898945797034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_17
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 26
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a51f04042b36f20800000000000000
+      internalID: 3414768931514178205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_18
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 35
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 156ebe7dbd4b64040800000000000000
+      internalID: 4631588123110532689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_19
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 26
+        width: 42
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43600edc8721e0a10800000000000000
+      internalID: 1877458404719461940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_20
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 35
+        width: 23
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9052f7a034c8d4f0800000000000000
+      internalID: -803676820230483814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_21
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 6
+        width: 38
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6158715558df82240800000000000000
+      internalID: 4767338954671752470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_22
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 17
+        width: 84
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45026027a2f4d2720800000000000000
+      internalID: 2822999585151393876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_23
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 5
+        width: 58
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d191d813540e3db0800000000000000
+      internalID: -4810402597039926826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_24
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 5
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fad3c991ff7ff1e0800000000000000
+      internalID: -2161868620470953227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_25
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 18
+        width: 21
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5d71ec04fc71250800000000000000
+      internalID: 5915424512816960985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_26
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 18
+        width: 47
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef0b5a3cec4404c30800000000000000
+      internalID: 4341545695621525758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_27
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 5
+        width: 31
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 841f276481c2a8900800000000000000
+      internalID: 687410375900197192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_28
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 5
+        width: 32
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d8a99c53840fb2d0800000000000000
+      internalID: -3260882642952148776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_29
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 0
+        width: 17
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffbee19781eb20550800000000000000
+      internalID: 6125667455497858047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_30
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 0
+        width: 25
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71dabf647e2285c50800000000000000
+      internalID: 6654106826163596567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_31
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 0
+        width: 23
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7613e3cd6440c1080800000000000000
+      internalID: -9215486035117592217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_32
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 0
+        width: 28
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa6853055496a160800000000000000
+      internalID: 7036474560662235809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_33
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 0
+        width: 17
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e05458c95f5ae3e0800000000000000
+      internalID: -2023700243331919643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_34
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 0
+        width: 25
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c030ad0904c6cf0800000000000000
+      internalID: -257760087789859734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_35
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 0
+        width: 31
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb9b3a38de4e33f0800000000000000
+      internalID: -919210583340115013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage5-3-stend_36
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 0
+        width: 25
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862aa27a6b25f4820800000000000000
+      internalID: 2904631229119373928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      stage5-3-stend_0: -456391733048243274
+      stage5-3-stend_1: -6938952384965436755
+      stage5-3-stend_10: -7407525693822389864
+      stage5-3-stend_11: -5000689311156832580
+      stage5-3-stend_12: -2793044563850207967
+      stage5-3-stend_13: -4106585024131753163
+      stage5-3-stend_14: 5558506023508647821
+      stage5-3-stend_15: -5629856519424383375
+      stage5-3-stend_16: 7046317898945797034
+      stage5-3-stend_17: 3414768931514178205
+      stage5-3-stend_18: 4631588123110532689
+      stage5-3-stend_19: 1877458404719461940
+      stage5-3-stend_2: -2977097079578567368
+      stage5-3-stend_20: -803676820230483814
+      stage5-3-stend_21: 4767338954671752470
+      stage5-3-stend_22: 2822999585151393876
+      stage5-3-stend_23: -4810402597039926826
+      stage5-3-stend_24: -2161868620470953227
+      stage5-3-stend_25: 5915424512816960985
+      stage5-3-stend_26: 4341545695621525758
+      stage5-3-stend_27: 687410375900197192
+      stage5-3-stend_28: -3260882642952148776
+      stage5-3-stend_29: 6125667455497858047
+      stage5-3-stend_3: -6000282139550825809
+      stage5-3-stend_30: 6654106826163596567
+      stage5-3-stend_31: -9215486035117592217
+      stage5-3-stend_32: 7036474560662235809
+      stage5-3-stend_33: -2023700243331919643
+      stage5-3-stend_34: -257760087789859734
+      stage5-3-stend_35: -919210583340115013
+      stage5-3-stend_36: 2904631229119373928
+      stage5-3-stend_4: -841954062110097476
+      stage5-3-stend_5: -5521446538013747248
+      stage5-3-stend_6: 7884869773934150934
+      stage5-3-stend_7: -7770992156806646662
+      stage5-3-stend_8: 3360496156207551811
+      stage5-3-stend_9: 3109102241407543941
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,8 +9,6 @@ public class MapMover : MonoBehaviour
     [SerializeField] private RectTransform character;
     [SerializeField] private MapNode startNode;
     [SerializeField] private float moveTime = 0.3f;
-    [Tooltip("マスへ移動した時に、すぐステージ選択パネルを出すかどうかです。オフなら、今いるマスをもう一度クリックするか Enter で出します。")]
-    [SerializeField] private bool openStageOnArrival;
 
     [Header("ステージ選択パネル")]
     [SerializeField] private GameObject stageInfoPanel;
@@ -19,12 +16,35 @@ public class MapMover : MonoBehaviour
     [SerializeField] private Button playButton;
     [SerializeField] private Button closeButton;
 
+    [Header("プレイ時の効果音")]
+    [SerializeField] private AudioSource playAudioSource;
+    [SerializeField] private AudioClip playSound;
+    [Range(0f, 1f)] [SerializeField] private float playSoundVolume = 1f;
+
     private MapNode current;
     private MapNode selectedStage;
     private bool moving;
+    private bool openingStage;
+    private bool inputLocked;
+
+    public bool IsInputLocked => inputLocked;
+
+    // マップ解放演出の間は、クリック・キーボード・プレイボタンを止める。
+    public void SetInputLocked(bool value)
+    {
+        inputLocked = value;
+        if (value) CloseStageInfo();
+    }
 
     private void Awake()
     {
+        // キャラクターの絵をクリックしても、足元のノードに入力が届くようにする。
+        if (character != null)
+        {
+            foreach (Graphic graphic in character.GetComponentsInChildren<Graphic>(true))
+                graphic.raycastTarget = false;
+        }
+
         if (stageInfoPanel != null)
             stageInfoPanel.SetActive(false);
 
@@ -64,6 +84,8 @@ public class MapMover : MonoBehaviour
 
     private void Update()
     {
+        if (inputLocked || openingStage) return;
+
         if (IsStageInfoOpen)
         {
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -101,7 +123,7 @@ public class MapMover : MonoBehaviour
 
     public void ClickNode(MapNode target)
     {
-        if (moving || current == null || target == null || IsStageInfoOpen) return;
+        if (inputLocked || openingStage || moving || current == null || target == null || IsStageInfoOpen) return;
 
         if (target == current)
         {
@@ -109,77 +131,12 @@ public class MapMover : MonoBehaviour
             return;
         }
 
+        bool adjacent = target == current.up || target == current.down
+                     || target == current.left || target == current.right;
+
         // 未解放のノードへは進まない。
-        if (!target.IsUnlocked) return;
-
-        // 離れたマスでも、解放済みのマスをたどって自動で歩いていく。
-        List<MapNode> path = FindPath(current, target);
-        if (path != null)
-            StartCoroutine(MoveAlong(path, openStageOnArrival));
-    }
-
-    // path の順に1マスずつ歩く。途中で止まらないよう、歩き終わるまで moving のままにする。
-    private IEnumerator MoveAlong(List<MapNode> path, bool openOnArrival)
-    {
-        moving = true;
-
-        foreach (MapNode next in path)
-        {
-            Vector3 from = character.position;
-            Vector3 to = next.transform.position;
-            float time = 0f;
-
-            while (time < moveTime)
-            {
-                time += Time.deltaTime;
-                character.position = Vector3.Lerp(
-                    from, to, Mathf.Clamp01(time / moveTime));
-                yield return null;
-            }
-
-            character.position = to;
-            current = next;
-        }
-
-        moving = false;
-
-        if (openOnArrival)
-            ShowStageInfo(current);
-    }
-
-    // 上下左右のつながりを、解放済みのマスだけ通って from から to まで探す。
-    // 見つかれば from を含まず to を含む道順を、見つからなければ null を返す。
-    private List<MapNode> FindPath(MapNode from, MapNode to)
-    {
-        var previous = new Dictionary<MapNode, MapNode>();
-        var queue = new Queue<MapNode>();
-        previous[from] = null;
-        queue.Enqueue(from);
-
-        while (queue.Count > 0)
-        {
-            MapNode node = queue.Dequeue();
-            if (node == to) break;
-
-            foreach (MapNode next in new[] { node.up, node.down, node.left, node.right })
-            {
-                if (next == null || !next.IsUnlocked || previous.ContainsKey(next))
-                    continue;
-
-                previous[next] = node;
-                queue.Enqueue(next);
-            }
-        }
-
-        if (!previous.ContainsKey(to))
-            return null;
-
-        var path = new List<MapNode>();
-        for (MapNode node = to; node != from; node = previous[node])
-            path.Add(node);
-
-        path.Reverse();
-        return path;
+        if (adjacent && target.IsUnlocked)
+            StartCoroutine(Move(target, true));
     }
 
     private IEnumerator Move(MapNode next, bool openOnArrival)
@@ -209,7 +166,7 @@ public class MapMover : MonoBehaviour
 
     private void ShowStageInfo(MapNode node)
     {
-        if (node == null || !node.IsUnlocked || string.IsNullOrWhiteSpace(node.stageSceneName))
+        if (inputLocked || node == null || !node.IsUnlocked || string.IsNullOrWhiteSpace(node.stageSceneName))
             return;
 
         if (stageInfoPanel == null || stageNameText == null || playButton == null)
@@ -227,16 +184,33 @@ public class MapMover : MonoBehaviour
 
     private void PlaySelectedStage()
     {
-        if (selectedStage == null)
+        if (inputLocked || selectedStage == null || openingStage)
             return;
 
-        MapNode node = selectedStage;
+        openingStage = true;
+        playButton.interactable = false;
+        StartCoroutine(OpenStageAfterSound(selectedStage));
+    }
+
+    private IEnumerator OpenStageAfterSound(MapNode node)
+    {
+        if (playAudioSource != null && playSound != null)
+        {
+            playAudioSource.PlayOneShot(playSound, playSoundVolume);
+            float duration = playSound.length / Mathf.Max(0.01f, Mathf.Abs(playAudioSource.pitch));
+            yield return new WaitForSecondsRealtime(duration);
+        }
+
         selectedStage = null;
         node.OpenStage();
+        openingStage = false;
+        playButton.interactable = true;
     }
 
     public void CloseStageInfo()
     {
+        if (openingStage) return;
+
         selectedStage = null;
 
         if (stageInfoPanel != null)

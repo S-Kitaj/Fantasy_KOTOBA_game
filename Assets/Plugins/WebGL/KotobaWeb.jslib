@@ -20,7 +20,15 @@ mergeInto(LibraryManager.library, {
     return 0;
   },
 
+
   KotobaWeb_CanFullscreen: function () {
-    return (document.fullscreenEnabled || document.webkitFullscreenEnabled) ? 1 : 0;
+    return (document.fullscreenEnabled ||
+            document.webkitFullscreenEnabled) ? 1 : 0;
+  },
+
+  SeekWords_CanEnterFullscreen: function () {
+    return (document.fullscreenEnabled ||
+            document.webkitFullscreenEnabled) ? 1 : 0;
   }
 });
+

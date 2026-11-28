@@ -25,6 +25,15 @@ public class MapNodeView : MonoBehaviour
     [SerializeField] private Color lockedColor = new Color(0.35f, 0.35f, 0.45f, 1f);
     [SerializeField] private Color unlockedColor = Color.white;
 
+    private bool unlockPresentationPending;
+
+    public void SetUnlockPresentationPending(bool value)
+    {
+        unlockPresentationPending = value;
+        // 解放演出側の OnEnable が先に呼ばれる場合、Awake で Node が設定されるまで待つ。
+        if (node != null && isActiveAndEnabled) Refresh();
+    }
+
     private void Awake()
     {
         if (nodeImage == null)
@@ -48,7 +57,7 @@ public class MapNodeView : MonoBehaviour
             return;
         }
 
-        bool unlocked = node.IsUnlocked;
+        bool unlocked = node.IsUnlocked && !unlockPresentationPending;
         bool cleared = node.IsCleared;
 
         if (nodeImage != null)
