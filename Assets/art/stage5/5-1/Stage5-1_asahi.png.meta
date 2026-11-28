@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: b2728df953e4f4ce7a9e5eeda74d7769
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2616787133073623026
+    second: Stage5-1_asahi_0
+  - first:
+      213: 7171809307030380805
+    second: Stage5-1_asahi_1
+  - first:
+      213: -3525130964666046820
+    second: Stage5-1_asahi_2
+  - first:
+      213: -5599741189970607518
+    second: Stage5-1_asahi_3
+  - first:
+      213: -3657524565920958226
+    second: Stage5-1_asahi_4
+  - first:
+      213: 6116356204206543768
+    second: Stage5-1_asahi_5
+  - first:
+      213: 410190201510704515
+    second: Stage5-1_asahi_6
+  - first:
+      213: 5330021705414650627
+    second: Stage5-1_asahi_7
+  - first:
+      213: -3636823995924759501
+    second: Stage5-1_asahi_8
+  - first:
+      213: -8339670484763585737
+    second: Stage5-1_asahi_9
+  - first:
+      213: 3401845065754516132
+    second: Stage5-1_asahi_10
+  - first:
+      213: 8944116014773545516
+    second: Stage5-1_asahi_11
+  - first:
+      213: 2504575853117267919
+    second: Stage5-1_asahi_12
+  - first:
+      213: -3673282005152747055
+    second: Stage5-1_asahi_13
+  - first:
+      213: 141129357597684686
+    second: Stage5-1_asahi_14
+  - first:
+      213: -467446359624230280
+    second: Stage5-1_asahi_15
+  - first:
+      213: -495565920249176977
+    second: Stage5-1_asahi_16
+  - first:
+      213: 783892464727805085
+    second: Stage5-1_asahi_17
+  - first:
+      213: -4596207814275848147
+    second: Stage5-1_asahi_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Stage5-1_asahi_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 244
+        width: 151
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e08755087fd4fabd0800000000000000
+      internalID: -2616787133073623026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_1
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 228
+        width: 131
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501e26e1192678360800000000000000
+      internalID: 7171809307030380805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_2
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 242
+        width: 175
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c96a9588018341fc0800000000000000
+      internalID: -3525130964666046820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_3
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 217
+        width: 206
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262cda17e09b942b0800000000000000
+      internalID: -5599741189970607518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 105
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8340329ccdd3dc0800000000000000
+      internalID: -3657524565920958226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_5
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 209
+        width: 106
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893dc77df89a1e450800000000000000
+      internalID: 6116356204206543768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_6
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 224
+        width: 38
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3853463a0d941b500800000000000000
+      internalID: 410190201510704515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_7
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 205
+        width: 76
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30bac5c508a08f940800000000000000
+      internalID: 5330021705414650627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_8
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 207
+        width: 68
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33cb94c28d7678dc0800000000000000
+      internalID: -3636823995924759501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_9
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 187
+        width: 52
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7335bdb21e9834c80800000000000000
+      internalID: -8339670484763585737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_10
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 196
+        width: 77
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aa96354018c53f20800000000000000
+      internalID: 3401845065754516132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_11
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 196
+        width: 65
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2aa572a022ef1c70800000000000000
+      internalID: 8944116014773545516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_12
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 188
+        width: 46
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf5316f77a02c220800000000000000
+      internalID: 2504575853117267919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_13
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 161
+        width: 85
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d1390b6a71e50dc0800000000000000
+      internalID: -3673282005152747055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_14
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 149
+        width: 35
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec33dfa276465f100800000000000000
+      internalID: 141129357597684686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_15
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 166
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a5c07330c4389f0800000000000000
+      internalID: -467446359624230280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_16
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 161
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c12c0db656f19f0800000000000000
+      internalID: -495565920249176977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_17
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 97
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9cc43e1b02f0ea00800000000000000
+      internalID: 783892464727805085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage5-1_asahi_18
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 147
+        width: 25
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28a63c385df630c0800000000000000
+      internalID: -4596207814275848147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Stage5-1_asahi_0: -2616787133073623026
+      Stage5-1_asahi_1: 7171809307030380805
+      Stage5-1_asahi_10: 3401845065754516132
+      Stage5-1_asahi_11: 8944116014773545516
+      Stage5-1_asahi_12: 2504575853117267919
+      Stage5-1_asahi_13: -3673282005152747055
+      Stage5-1_asahi_14: 141129357597684686
+      Stage5-1_asahi_15: -467446359624230280
+      Stage5-1_asahi_16: -495565920249176977
+      Stage5-1_asahi_17: 783892464727805085
+      Stage5-1_asahi_18: -4596207814275848147
+      Stage5-1_asahi_2: -3525130964666046820
+      Stage5-1_asahi_3: -5599741189970607518
+      Stage5-1_asahi_4: -3657524565920958226
+      Stage5-1_asahi_5: 6116356204206543768
+      Stage5-1_asahi_6: 410190201510704515
+      Stage5-1_asahi_7: 5330021705414650627
+      Stage5-1_asahi_8: -3636823995924759501
+      Stage5-1_asahi_9: -8339670484763585737
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

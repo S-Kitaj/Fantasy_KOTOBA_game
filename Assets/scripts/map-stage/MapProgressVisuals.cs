@@ -19,6 +19,8 @@ public class MapProgressVisuals : MonoBehaviour
     [Tooltip("ノードごとに、クリア後のマップの見た目を登録します。")]
     [SerializeField] private List<ClearedReward> rewards = new List<ClearedReward>();
 
+    private MapUnlockSequence unlockSequence;
+
     private void OnEnable()
     {
         Refresh();
@@ -26,6 +28,9 @@ public class MapProgressVisuals : MonoBehaviour
 
     public void Refresh()
     {
+        if (unlockSequence == null)
+            unlockSequence = FindFirstObjectByType<MapUnlockSequence>();
+
         // まず全てを未クリアの状態に戻す。シーンでの設定ミスで先に見えてしまうのを防ぐ。
         foreach (ClearedReward reward in rewards)
         {
@@ -50,7 +55,7 @@ public class MapProgressVisuals : MonoBehaviour
         }
     }
 
-    private static void SetVisible(List<Image> images, bool value)
+    private void SetVisible(List<Image> images, bool value)
     {
         if (images == null)
             return;
@@ -58,6 +63,12 @@ public class MapProgressVisuals : MonoBehaviour
         foreach (Image image in images)
         {
             if (image == null)
+                continue;
+
+            // 新しい演出に登録した雲は、ここで即座に隠さない。
+            // 元からある Rewards の設定を残したまま移行できる。
+            if (unlockSequence != null && unlockSequence.isActiveAndEnabled &&
+                unlockSequence.OwnsCloud(image.transform))
                 continue;
 
             image.gameObject.SetActive(value);

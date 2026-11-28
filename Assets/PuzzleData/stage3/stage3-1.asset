@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: stage3-1
   m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SeekWords.SeekWordsData
   rows:
-  - "\u306F\u3069\u3058\u3085"
-  - "\u3046\u3046\u3057\u308D"
-  - "\u3093\u3072\u3056\u304C"
-  - "\u3057\u304F\u305F\u3046"
+  - "\u3046\u305F\u3066\u306F"
+  - "\u3093.\u308D\u304C"
+  - "\u3072\u3069\u3046\u3057"
+  - "\u3056\u3057\u3082\u306E"
   words:
   - answer: "\u3069\u3046\u308D"
     clue: 
-  - answer: "\u3058\u3085\u3046\u305F\u304F"
+  - answer: "\u305F\u3066\u3082\u306E"
     clue: 
   - answer: "\u306F\u3057"
     clue: 
@@ -28,6 +28,7 @@ MonoBehaviour:
     clue: 
   - answer: "\u3046\u3093\u304C"
     clue: 
+  doubleUseCells: []
   hintIllustrations:
   - {fileID: 21300000, guid: bad2277a4cce2407d9f7ca3ca3b2b30b, type: 3}
   - {fileID: 21300000, guid: d0f6c5d83727543ae963db18b0d23de7, type: 3}

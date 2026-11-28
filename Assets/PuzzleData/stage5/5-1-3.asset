@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cad47af17ec74f73897a497fa6aaf92, type: 3}
+  m_Name: 5-1-3
+  m_EditorClassIdentifier: Assembly-CSharp::WordCreation.SeekWords.SeekWordsData
+  rows:
+  - "\u306B\u304B\u3088\u3050\u308B"
+  - "\u3084\u3082\u3081\u305F."
+  - ".\u3068\u3063\u3044\u307E"
+  words:
+  - answer: "\u3088\u3063\u3068"
+    clue: 
+  - answer: "\u304B\u3082\u3081"
+    clue: 
+  - answer: "\u306B\u3050\u308B\u307E"
+    clue: 
+  - answer: "\u3084\u305F\u3044"
+    clue: 
+  doubleUseCells: []
+  hintIllustrations:
+  - {fileID: 21300000, guid: edf6bccd5a88f45fa8c0e22423ee212b, type: 3}
+  - {fileID: 21300000, guid: f1ed69733ef584dcbb78226ffd2ae1be, type: 3}
+  - {fileID: 21300000, guid: 229833da94b46498cb98e1a274a6f68f, type: 3}
+  - {fileID: 21300000, guid: 2982e635f16364eacab0a01f38bc9e93, type: 3}

@@ -33,5 +33,5 @@ MonoBehaviour:
   hintIllustrations:
   - {fileID: 21300000, guid: ec82ede0f6a05451ba01cf81564f9892, type: 3}
   - {fileID: 21300000, guid: f4be70f57c7a44799ac8ab1628fb858c, type: 3}
-  - {fileID: 21300000, guid: 038f6937a3eb841a7932ab57e465a8a0, type: 3}
   - {fileID: 21300000, guid: 8a3e7dc4b087b4110922499080275c0c, type: 3}
+  - {fileID: 21300000, guid: 038f6937a3eb841a7932ab57e465a8a0, type: 3}

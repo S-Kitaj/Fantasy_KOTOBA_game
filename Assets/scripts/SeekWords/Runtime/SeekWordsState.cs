@@ -76,6 +76,19 @@ namespace WordCreation.SeekWords
                 throw new ArgumentException("Wordsに正解の単語を1つ以上設定してください。");
             letters = cells.ToArray();
             empty = emptyCells.ToArray();
+            useCounts = new int[letters.Length];
+            maxUses = new int[letters.Length];
+            for (int i = 0; i < maxUses.Length; i++) maxUses[i] = 1;
+            int totalLetterUses = playableCount;
+            if (doubleUseCells != null)
+                foreach (int index in doubleUseCells)
+                {
+                    if (!IsPlayable(index))
+                        throw new ArgumentException("Double Use Cellsには文字のあるマスを設定してください。");
+                    // 同じマスが設定で重複していても、使える回数は2回まで。
+                    if (maxUses[index] == 1) totalLetterUses++;
+                    maxUses[index] = 2;
+                }
             answers = new string[answerTexts.Length];
             var unique = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < answers.Length; i++)
@@ -83,19 +96,9 @@ namespace WordCreation.SeekWords
                 answers[i] = Normalize(answerTexts[i]);
                 if (string.IsNullOrWhiteSpace(answers[i]) || !unique.Add(answers[i]))
                     throw new ArgumentException("正解の単語に空欄や重複があります。");
-                if (Elements(answers[i]).Length > playableCount)
-                    throw new ArgumentException("盤面より長い正解の単語があります。");
+                if (Elements(answers[i]).Length > totalLetterUses)
+                    throw new ArgumentException("盤面で使える文字の合計回数より長い正解の単語があります。");
             }
-            useCounts = new int[letters.Length];
-            maxUses = new int[letters.Length];
-            for (int i = 0; i < maxUses.Length; i++) maxUses[i] = 1;
-            if (doubleUseCells != null)
-                foreach (int index in doubleUseCells)
-                {
-                    if (!IsPlayable(index))
-                        throw new ArgumentException("Double Use Cellsには文字のあるマスを設定してください。");
-                    maxUses[index] = 2;
-                }
             found = new bool[answers.Length];
         }
 
@@ -117,6 +120,14 @@ namespace WordCreation.SeekWords
         public int UseCountAt(int index) => IsPlayable(index) ? useCounts[index] : 0;
         public bool IsFound(int answerIndex) => found[answerIndex];
         public bool IsSelected(int index) => selection.Contains(index);
+
+        int SelectedUseCountAt(int index)
+        {
+            int count = 0;
+            foreach (int selected in selection)
+                if (selected == index) count++;
+            return count;
+        }
 
         public bool AreAdjacent(int a, int b)
         {
@@ -189,7 +200,10 @@ namespace WordCreation.SeekWords
             // 回答済みの暗いマスは直進のみ。曲がる起点にはできない。
             if (IsUsed(last) && route.Count >= 2 &&
                 Direction(route[route.Count - 2], last) != Direction(last, index)) return false;
-            if (!IsUsed(index) && selection.Contains(index)) return false;
+            // 確定済みの使用回数と、今の単語内で選んだ回数を合わせて判定する。
+            // 2回マスは同じ単語で2回選べる。直前のマスへ戻る操作は上の取り消しを優先。
+            if (!IsUsed(index) && useCounts[index] + SelectedUseCountAt(index) >= maxUses[index])
+                return false;
             route.Add(index);
             if (!IsUsed(index)) selection.Add(index);
             return true;

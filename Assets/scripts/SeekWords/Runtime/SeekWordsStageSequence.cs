@@ -34,6 +34,7 @@ namespace WordCreation.SeekWords
 
         void Awake()
         {
+            
             if (manager == null) manager = GetComponent<SeekWordsManager>();
             if (manager != null)
             {
@@ -44,7 +45,11 @@ namespace WordCreation.SeekWords
             }
         }
 
-        void Start() => BeginStage();
+        void Start()
+        {
+            nextPuzzleDelay = 2.5f;
+            BeginStage();
+        }
 
         public void BeginStage()
         {
